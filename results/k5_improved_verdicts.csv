@@ -1,0 +1,56 @@
+pkt_id,ts,qname,frag_offset,action,rule,reason
+0,0.0,www.example.com,0,FORWARD,,
+1,0.25,www.example.com,0,FORWARD,,
+2,0.5,www.example.com,0,FORWARD,,
+3,0.75,www.example.com,0,FORWARD,,
+4,1.0,www.example.com,0,FORWARD,,
+5,1.25,www.example.com,0,FORWARD,,
+6,1.5,www.example.com,0,FORWARD,,
+7,1.75,www.example.com,0,FORWARD,,
+8,2.0,www.example.com,0,FORWARD,,
+9,2.25,www.example.com,0,FORWARD,,
+10,2.5,www.example.com,0,FORWARD,,
+11,2.75,www.example.com,0,FORWARD,,
+12,3.0,www.example.com,0,FORWARD,,
+13,3.25,www.example.com,0,FORWARD,,
+14,3.5,www.example.com,0,FORWARD,,
+15,3.75,www.example.com,0,FORWARD,,
+16,4.0,www.example.com,0,FORWARD,,
+17,4.25,www.example.com,0,FORWARD,,
+18,4.5,www.example.com,0,FORWARD,,
+19,4.75,www.example.com,0,FORWARD,,
+20,5.0,www.example.com,0,FORWARD,,
+21,5.25,www.example.com,0,FORWARD,,
+22,5.5,www.example.com,0,FORWARD,,
+23,5.75,www.example.com,0,FORWARD,,
+24,6.0,www.example.com,0,FORWARD,,
+25,6.25,www.example.com,0,FORWARD,,
+26,6.5,www.example.com,0,FORWARD,,
+27,6.75,www.example.com,0,FORWARD,,
+28,7.0,www.example.com,0,FORWARD,,
+29,7.25,www.example.com,0,FORWARD,,
+30,7.5,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+31,7.75,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+32,8.0,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+33,8.25,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+34,8.5,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+35,8.75,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+36,9.0,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+37,9.25,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+38,9.5,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+39,9.75,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+40,10.0,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+41,10.25,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+42,10.5,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+43,10.75,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+44,11.0,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+45,11.25,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+46,11.5,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+47,11.75,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+48,12.0,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+49,12.25,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+50,12.5,example.com,0,TRUNCATE,R3,answer evilexample.com out of bailiwick
+51,12.75,example.com,0,TRUNCATE,R3,answer evilexample.com out of bailiwick
+52,13.0,example.com,0,TRUNCATE,R3,answer evilexample.com out of bailiwick
+53,13.25,example.com,0,TRUNCATE,R3,answer evilexample.com out of bailiwick
+54,13.5,example.com,0,TRUNCATE,R3,answer evilexample.com out of bailiwick

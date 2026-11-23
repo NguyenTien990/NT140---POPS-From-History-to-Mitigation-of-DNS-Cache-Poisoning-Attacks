@@ -26,8 +26,28 @@ def test_same_seed_gives_identical_files(tmp_path):
     gen_pcap.generate(a)
     gen_pcap.generate(b)
     assert _sha256_map(a) == _sha256_map(b)
-    assert len(list(a.glob("k*.pcap"))) == 7   # K1..K7 (K6 = K1..K5)
-    assert len(list(a.glob("labels_k*.csv"))) == 7
+    assert len(list(a.glob("k*.pcap"))) == 10  # K1..K5, K6, K7..K10
+    assert len(list(a.glob("labels_k*.csv"))) == 10
+
+
+def test_k8_k10_label_counts(tmp_path):
+    gen_pcap.generate(tmp_path)
+    assert _label_counts(tmp_path, "k8") == (300, 20)     # 300 attack, 20 benign
+    assert _label_counts(tmp_path, "k9") == (30, 90)      # 30 mảnh giả, 90 mảnh thật (3 mảnh × 30 response)
+    assert _label_counts(tmp_path, "k10") == (20, 30)     # 10 + 5 + 5 attack, 30 benign
+
+
+def test_k9_fake_fragments_share_ip_id_with_real_response(tmp_path):
+    gen_pcap.generate(tmp_path)
+    events = list(read_pcap(tmp_path / "k9.pcap"))
+    with open(tmp_path / "labels_k9.csv", newline="", encoding="utf-8") as f:
+        labels = {int(r["pkt_id"]): r["label"] for r in csv.DictReader(f)}
+    benign_ids = {int.from_bytes(e.raw[4:6], "big") for e in events if labels[e.pkt_id] == "benign"}
+    attack = [e for e in events if labels[e.pkt_id] == "attack"]
+    assert len(attack) == 30
+    for e in attack:
+        assert e.frag_offset > 0                          # mảnh sau giả
+        assert int.from_bytes(e.raw[4:6], "big") in benign_ids
 
 
 def test_k7_benign_load_one_per_name_per_second(tmp_path):

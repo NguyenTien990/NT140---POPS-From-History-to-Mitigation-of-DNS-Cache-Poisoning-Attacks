@@ -29,19 +29,26 @@ def _ns(name, target):
     return DNSRR(rrname=name, type="NS", rdata=target, ttl=300)
 
 
-def _response(rng, qname, an=(), ns=(), ar=(), txid=None):
-    """Response chuẩn: IP(192.0.2.53 → 198.51.100.10) / UDP(53 → 33333) / DNS."""
+def _response(rng, qname, an=(), ns=(), ar=(), txid=None, ip_id=None, dport=DPORT):
+    """Response chuẩn: IP(192.0.2.53 → 198.51.100.10) / UDP(53 → dport) / DNS."""
     if txid is None:
         txid = rng.randrange(65536)
-    return (IP(src=NS_IP, dst=RESOLVER_IP, id=rng.randrange(65536)) /
-            UDP(sport=53, dport=DPORT) /
+    if ip_id is None:
+        ip_id = rng.randrange(65536)
+    return (IP(src=NS_IP, dst=RESOLVER_IP, id=ip_id) /
+            UDP(sport=53, dport=dport) /
             DNS(id=txid, qr=1, aa=1, qd=[DNSQR(qname=qname, qtype="A")],
                 an=list(an), ns=list(ns), ar=list(ar)))
 
 
-def _big_response(rng, name):
-    """Response lớn: 20 bản ghi A, đủ để cắt thành nhiều mảnh."""
-    return _response(rng, name, an=[_a(name, f"192.0.2.{100 + i}") for i in range(20)])
+def _big_response(rng, name, ip_id=None, answer_ip=None):
+    """Response lớn: 20 bản ghi A, đủ để cắt thành nhiều mảnh.
+    answer_ip: nếu có thì mọi bản ghi A trỏ vào IP đó (dùng cho mảnh giả)."""
+    if answer_ip is None:
+        an = [_a(name, f"192.0.2.{100 + i}") for i in range(20)]
+    else:
+        an = [_a(name, answer_ip) for _ in range(20)]
+    return _response(rng, name, an=an, ip_id=ip_id)
 
 
 def _k1(rng, t0):
@@ -130,7 +137,73 @@ def _k7(rng, t0):
     return out
 
 
-BUILDERS = {"K1": _k1, "K2": _k2, "K3": _k3, "K4": _k4, "K5": _k5, "K7": _k7}
+def _k8(rng, t0):
+    # Rℓ1 với dport ngẫu nhiên: 20 response hợp lệ cho popular.example.com trong 1 giây,
+    # mỗi response một dport ngẫu nhiên (1024–65535), TXID khác nhau;
+    # xen 300 response tấn công cho www.example.com trong 0,5 giây, cùng dport 33333, TXID khác nhau.
+    out = []
+    txids = rng.sample(range(65536), 320)
+    for i in range(20):
+        dport = rng.randint(1024, 65535)
+        pkt = _response(rng, "popular.example.com", an=[_a("popular.example.com", "192.0.2.81")],
+                        txid=txids[300 + i], dport=dport)
+        out.append((t0 + i * 0.05, pkt, BENIGN))
+    for i in range(300):
+        pkt = _response(rng, "www.example.com", an=[_a("www.example.com", FAKE_IP)], txid=txids[i])
+        out.append((t0 + i * (0.5 / 300), pkt, ATTACK))
+    return out
+
+
+def _k9(rng, t0):
+    # Rℓ2 với mảnh giả: mảnh giả có cùng IP id với response lớn hợp lệ (cùng qname, answer 203.0.113.66).
+    # 20 response hợp lệ, mỗi cái có một mảnh giả đến trước 0,05 giây [GIẢ ĐỊNH: mảnh 2 của response giả].
+    # 10 response hợp lệ khác, mảnh giả đến sau mảnh đầu thật và trước mảnh thứ 2 [GIẢ ĐỊNH: 10 response riêng].
+    out = []
+    for i in range(20):
+        name = f"big{i + 1:02d}.example.com"
+        ip_id = rng.randrange(65536)
+        base = t0 + 0.1 + 0.2 * i
+        real = fragment(_big_response(rng, name, ip_id=ip_id), fragsize=256)
+        fake = fragment(_big_response(rng, name, ip_id=ip_id, answer_ip=FAKE_IP), fragsize=256)
+        out.append((base - 0.05, fake[1], ATTACK))
+        for j, frag in enumerate(real):
+            out.append((base + j * 0.01, frag, BENIGN))
+    for k in range(10):
+        name = f"late{k + 1:02d}.example.com"
+        ip_id = rng.randrange(65536)
+        base = t0 + 5.0 + 0.2 * k
+        real = fragment(_big_response(rng, name, ip_id=ip_id), fragsize=256)
+        fake = fragment(_big_response(rng, name, ip_id=ip_id, answer_ip=FAKE_IP), fragsize=256)
+        out.append((base, real[0], BENIGN))
+        out.append((base + 0.005, fake[1], ATTACK))
+        for j, frag in enumerate(real[1:], start=1):
+            out.append((base + j * 0.01, frag, BENIGN))
+    return out
+
+
+def _k10(rng, t0):
+    # Rℓ3 với glue và bailiwick: 30 benign; 10 + 5 + 5 attack (xem prompt B, BƯỚC B1).
+    groups = []
+    for _ in range(30):   # benign: answer www, authority example.com NS, glue ns1.example.com
+        groups.append(("www.example.com",
+                       dict(an=[_a("www.example.com", "192.0.2.80")],
+                            ns=[_ns("example.com", "ns1.example.com")],
+                            ar=[_a("ns1.example.com", NS_IP)]), BENIGN))
+    for _ in range(10):   # attack: additional bank.com ngoài phạm vi
+        groups.append(("www.example.com",
+                       dict(ns=[_ns("example.com", "ns1.example.com")],
+                            ar=[_a("bank.com", FAKE_IP)]), ATTACK))
+    for _ in range(5):    # attack: example.com hỏi, answer evilexample.com
+        groups.append(("example.com", dict(an=[_a("evilexample.com", FAKE_IP)]), ATTACK))
+    for _ in range(5):    # attack: authority com NS fb.com kèm glue fb.com
+        groups.append(("www.example.com",
+                       dict(ns=[_ns("com", "fb.com")], ar=[_a("fb.com", FAKE_IP)]), ATTACK))
+    return [(t0 + n * 0.25, _response(rng, qname, **kw), label)
+            for n, (qname, kw, label) in enumerate(groups)]
+
+
+BUILDERS = {"K1": _k1, "K2": _k2, "K3": _k3, "K4": _k4, "K5": _k5, "K7": _k7,
+            "K8": _k8, "K9": _k9, "K10": _k10}
 K6_SCENARIOS = ["K1", "K2", "K3", "K4", "K5"]   # K6 = K1..K5, không gồm K7
 
 
