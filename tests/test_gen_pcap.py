@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import gen_pcap  # noqa: E402
+from pops.parser import read_pcap  # noqa: E402
 
 
 def _sha256_map(d: Path):
@@ -25,8 +26,21 @@ def test_same_seed_gives_identical_files(tmp_path):
     gen_pcap.generate(a)
     gen_pcap.generate(b)
     assert _sha256_map(a) == _sha256_map(b)
-    assert len(list(a.glob("k*.pcap"))) == 6
-    assert len(list(a.glob("labels_k*.csv"))) == 6
+    assert len(list(a.glob("k*.pcap"))) == 7   # K1..K7 (K6 = K1..K5)
+    assert len(list(a.glob("labels_k*.csv"))) == 7
+
+
+def test_k7_benign_load_one_per_name_per_second(tmp_path):
+    gen_pcap.generate(tmp_path)
+    assert _label_counts(tmp_path, "k7") == (0, 5000)
+    events = list(read_pcap(tmp_path / "k7.pcap"))
+    assert len(events) == 5000
+    expected = {f"load{n:04d}.example.com" for n in range(1, 1001)}
+    for sec in range(5):
+        names = [e.qname for e in events if sec <= e.ts < sec + 1]
+        assert len(names) == 1000                 # 1000 response mỗi giây
+        assert set(names) == expected             # mỗi tên đúng 1 lần trong giây đó
+        assert len(set(names)) == 1000
 
 
 def test_source_has_no_packet_sending_calls():

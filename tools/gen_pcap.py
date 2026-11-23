@@ -115,7 +115,23 @@ def _k5(rng, t0):
             for n, (qname, kw, label) in enumerate(groups)]
 
 
-BUILDERS = {"K1": _k1, "K2": _k2, "K3": _k3, "K4": _k4, "K5": _k5}
+def _k7(rng, t0):
+    # Tải benign lớn: 1000 response/giây trong 5 giây; mỗi giây mỗi tên đúng 1 lần.
+    # Chỉ dùng cho quét tham số, KHÔNG đưa vào K6.
+    out = []
+    names = [f"load{n:04d}.example.com" for n in range(1, 1001)]
+    for sec in range(5):
+        order = list(range(1000))
+        rng.shuffle(order)                       # thứ tự trong giây xáo bằng random.Random(42)
+        for pos, idx in enumerate(order):
+            name = names[idx]
+            ts = t0 + sec + pos / 1000.0         # rải đều trong giây
+            out.append((ts, _response(rng, name, an=[_a(name, "192.0.2.84")]), BENIGN))
+    return out
+
+
+BUILDERS = {"K1": _k1, "K2": _k2, "K3": _k3, "K4": _k4, "K5": _k5, "K7": _k7}
+K6_SCENARIOS = ["K1", "K2", "K3", "K4", "K5"]   # K6 = K1..K5, không gồm K7
 
 
 def _build(name, t0):
@@ -143,7 +159,7 @@ def generate(out_dir) -> None:
     for name in BUILDERS:
         _write(out_dir, name.lower(), _build(name, 0.0))
     k6 = []
-    for idx, name in enumerate(BUILDERS):
+    for idx, name in enumerate(K6_SCENARIOS):
         k6 += _build(name, SCENARIO_GAP * idx)
     _write(out_dir, "k6", k6)
 
@@ -154,7 +170,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, default=default_out)
     args = ap.parse_args(argv)
     generate(args.out)
-    print(f"Wrote k1..k6 and labels to {args.out}")
+    print(f"Wrote k1..k7 and labels to {args.out}")
     return 0
 
 
