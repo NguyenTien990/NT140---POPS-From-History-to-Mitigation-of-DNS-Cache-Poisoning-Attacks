@@ -1,0 +1,756 @@
+pkt_id,ts,qname,frag_offset,action,rule,reason
+0,0.0,benign01.example.com,0,FORWARD,,
+1,0.05,benign02.example.com,0,FORWARD,,
+2,0.1,benign03.example.com,0,FORWARD,,
+3,0.15,benign04.example.com,0,FORWARD,,
+4,0.2,benign05.example.com,0,FORWARD,,
+5,0.25,benign06.example.com,0,FORWARD,,
+6,0.3,benign07.example.com,0,FORWARD,,
+7,0.35,benign08.example.com,0,FORWARD,,
+8,0.4,benign09.example.com,0,FORWARD,,
+9,0.45,benign10.example.com,0,FORWARD,,
+10,0.5,benign11.example.com,0,FORWARD,,
+11,0.55,benign12.example.com,0,FORWARD,,
+12,0.6,benign13.example.com,0,FORWARD,,
+13,0.65,benign14.example.com,0,FORWARD,,
+14,0.7,benign15.example.com,0,FORWARD,,
+15,0.75,benign16.example.com,0,FORWARD,,
+16,0.8,benign17.example.com,0,FORWARD,,
+17,0.85,benign18.example.com,0,FORWARD,,
+18,0.9,benign19.example.com,0,FORWARD,,
+19,0.95,benign20.example.com,0,FORWARD,,
+20,1.0,benign21.example.com,0,FORWARD,,
+21,1.05,benign22.example.com,0,FORWARD,,
+22,1.1,benign23.example.com,0,FORWARD,,
+23,1.15,benign24.example.com,0,FORWARD,,
+24,1.2,benign25.example.com,0,FORWARD,,
+25,1.25,benign26.example.com,0,FORWARD,,
+26,1.3,benign27.example.com,0,FORWARD,,
+27,1.35,benign28.example.com,0,FORWARD,,
+28,1.4,benign29.example.com,0,FORWARD,,
+29,1.45,benign30.example.com,0,FORWARD,,
+30,1.5,benign31.example.com,0,FORWARD,,
+31,1.55,benign32.example.com,0,FORWARD,,
+32,1.6,benign33.example.com,0,FORWARD,,
+33,1.65,benign34.example.com,0,FORWARD,,
+34,1.7,benign35.example.com,0,FORWARD,,
+35,1.75,benign36.example.com,0,FORWARD,,
+36,1.8,benign37.example.com,0,FORWARD,,
+37,1.85,benign38.example.com,0,FORWARD,,
+38,1.9,benign39.example.com,0,FORWARD,,
+39,1.95,benign40.example.com,0,FORWARD,,
+40,2.0,benign41.example.com,0,FORWARD,,
+41,2.05,benign42.example.com,0,FORWARD,,
+42,2.1,benign43.example.com,0,FORWARD,,
+43,2.15,benign44.example.com,0,FORWARD,,
+44,2.2,benign45.example.com,0,FORWARD,,
+45,2.25,benign46.example.com,0,FORWARD,,
+46,2.3,benign47.example.com,0,FORWARD,,
+47,2.35,benign48.example.com,0,FORWARD,,
+48,2.4,benign49.example.com,0,FORWARD,,
+49,2.45,benign50.example.com,0,FORWARD,,
+50,2.5,benign01.example.com,0,FORWARD,,
+51,2.55,benign02.example.com,0,FORWARD,,
+52,2.6,benign03.example.com,0,FORWARD,,
+53,2.65,benign04.example.com,0,FORWARD,,
+54,2.7,benign05.example.com,0,FORWARD,,
+55,2.75,benign06.example.com,0,FORWARD,,
+56,2.8,benign07.example.com,0,FORWARD,,
+57,2.85,benign08.example.com,0,FORWARD,,
+58,2.9,benign09.example.com,0,FORWARD,,
+59,2.95,benign10.example.com,0,FORWARD,,
+60,3.0,benign11.example.com,0,FORWARD,,
+61,3.05,benign12.example.com,0,FORWARD,,
+62,3.1,benign13.example.com,0,FORWARD,,
+63,3.15,benign14.example.com,0,FORWARD,,
+64,3.2,benign15.example.com,0,FORWARD,,
+65,3.25,benign16.example.com,0,FORWARD,,
+66,3.3,benign17.example.com,0,FORWARD,,
+67,3.35,benign18.example.com,0,FORWARD,,
+68,3.4,benign19.example.com,0,FORWARD,,
+69,3.45,benign20.example.com,0,FORWARD,,
+70,3.5,benign21.example.com,0,FORWARD,,
+71,3.55,benign22.example.com,0,FORWARD,,
+72,3.6,benign23.example.com,0,FORWARD,,
+73,3.65,benign24.example.com,0,FORWARD,,
+74,3.7,benign25.example.com,0,FORWARD,,
+75,3.75,benign26.example.com,0,FORWARD,,
+76,3.8,benign27.example.com,0,FORWARD,,
+77,3.85,benign28.example.com,0,FORWARD,,
+78,3.9,benign29.example.com,0,FORWARD,,
+79,3.95,benign30.example.com,0,FORWARD,,
+80,4.0,benign31.example.com,0,FORWARD,,
+81,4.05,benign32.example.com,0,FORWARD,,
+82,4.1,benign33.example.com,0,FORWARD,,
+83,4.15,benign34.example.com,0,FORWARD,,
+84,4.2,benign35.example.com,0,FORWARD,,
+85,4.25,benign36.example.com,0,FORWARD,,
+86,4.3,benign37.example.com,0,FORWARD,,
+87,4.35,benign38.example.com,0,FORWARD,,
+88,4.4,benign39.example.com,0,FORWARD,,
+89,4.45,benign40.example.com,0,FORWARD,,
+90,4.5,benign41.example.com,0,FORWARD,,
+91,4.55,benign42.example.com,0,FORWARD,,
+92,4.6,benign43.example.com,0,FORWARD,,
+93,4.65,benign44.example.com,0,FORWARD,,
+94,4.7,benign45.example.com,0,FORWARD,,
+95,4.75,benign46.example.com,0,FORWARD,,
+96,4.8,benign47.example.com,0,FORWARD,,
+97,4.85,benign48.example.com,0,FORWARD,,
+98,4.9,benign49.example.com,0,FORWARD,,
+99,4.95,benign50.example.com,0,FORWARD,,
+100,5.0,benign01.example.com,0,FORWARD,,
+101,5.05,benign02.example.com,0,FORWARD,,
+102,5.1,benign03.example.com,0,FORWARD,,
+103,5.15,benign04.example.com,0,FORWARD,,
+104,5.2,benign05.example.com,0,FORWARD,,
+105,5.25,benign06.example.com,0,FORWARD,,
+106,5.3,benign07.example.com,0,FORWARD,,
+107,5.35,benign08.example.com,0,FORWARD,,
+108,5.4,benign09.example.com,0,FORWARD,,
+109,5.45,benign10.example.com,0,FORWARD,,
+110,5.5,benign11.example.com,0,FORWARD,,
+111,5.55,benign12.example.com,0,FORWARD,,
+112,5.6,benign13.example.com,0,FORWARD,,
+113,5.65,benign14.example.com,0,FORWARD,,
+114,5.7,benign15.example.com,0,FORWARD,,
+115,5.75,benign16.example.com,0,FORWARD,,
+116,5.8,benign17.example.com,0,FORWARD,,
+117,5.85,benign18.example.com,0,FORWARD,,
+118,5.9,benign19.example.com,0,FORWARD,,
+119,5.95,benign20.example.com,0,FORWARD,,
+120,6.0,benign21.example.com,0,FORWARD,,
+121,6.05,benign22.example.com,0,FORWARD,,
+122,6.1,benign23.example.com,0,FORWARD,,
+123,6.15,benign24.example.com,0,FORWARD,,
+124,6.2,benign25.example.com,0,FORWARD,,
+125,6.25,benign26.example.com,0,FORWARD,,
+126,6.3,benign27.example.com,0,FORWARD,,
+127,6.35,benign28.example.com,0,FORWARD,,
+128,6.4,benign29.example.com,0,FORWARD,,
+129,6.45,benign30.example.com,0,FORWARD,,
+130,6.5,benign31.example.com,0,FORWARD,,
+131,6.55,benign32.example.com,0,FORWARD,,
+132,6.6,benign33.example.com,0,FORWARD,,
+133,6.65,benign34.example.com,0,FORWARD,,
+134,6.7,benign35.example.com,0,FORWARD,,
+135,6.75,benign36.example.com,0,FORWARD,,
+136,6.8,benign37.example.com,0,FORWARD,,
+137,6.85,benign38.example.com,0,FORWARD,,
+138,6.9,benign39.example.com,0,FORWARD,,
+139,6.95,benign40.example.com,0,FORWARD,,
+140,7.0,benign41.example.com,0,FORWARD,,
+141,7.05,benign42.example.com,0,FORWARD,,
+142,7.1,benign43.example.com,0,FORWARD,,
+143,7.15,benign44.example.com,0,FORWARD,,
+144,7.2,benign45.example.com,0,FORWARD,,
+145,7.25,benign46.example.com,0,FORWARD,,
+146,7.3,benign47.example.com,0,FORWARD,,
+147,7.35,benign48.example.com,0,FORWARD,,
+148,7.4,benign49.example.com,0,FORWARD,,
+149,7.45,benign50.example.com,0,FORWARD,,
+150,7.5,benign01.example.com,0,FORWARD,,
+151,7.55,benign02.example.com,0,FORWARD,,
+152,7.6,benign03.example.com,0,FORWARD,,
+153,7.65,benign04.example.com,0,FORWARD,,
+154,7.7,benign05.example.com,0,FORWARD,,
+155,7.75,benign06.example.com,0,FORWARD,,
+156,7.8,benign07.example.com,0,FORWARD,,
+157,7.85,benign08.example.com,0,FORWARD,,
+158,7.9,benign09.example.com,0,FORWARD,,
+159,7.95,benign10.example.com,0,FORWARD,,
+160,8.0,benign11.example.com,0,FORWARD,,
+161,8.05,benign12.example.com,0,FORWARD,,
+162,8.1,benign13.example.com,0,FORWARD,,
+163,8.15,benign14.example.com,0,FORWARD,,
+164,8.2,benign15.example.com,0,FORWARD,,
+165,8.25,benign16.example.com,0,FORWARD,,
+166,8.3,benign17.example.com,0,FORWARD,,
+167,8.35,benign18.example.com,0,FORWARD,,
+168,8.4,benign19.example.com,0,FORWARD,,
+169,8.45,benign20.example.com,0,FORWARD,,
+170,8.5,benign21.example.com,0,FORWARD,,
+171,8.55,benign22.example.com,0,FORWARD,,
+172,8.6,benign23.example.com,0,FORWARD,,
+173,8.65,benign24.example.com,0,FORWARD,,
+174,8.7,benign25.example.com,0,FORWARD,,
+175,8.75,benign26.example.com,0,FORWARD,,
+176,8.8,benign27.example.com,0,FORWARD,,
+177,8.85,benign28.example.com,0,FORWARD,,
+178,8.9,benign29.example.com,0,FORWARD,,
+179,8.95,benign30.example.com,0,FORWARD,,
+180,9.0,benign31.example.com,0,FORWARD,,
+181,9.05,benign32.example.com,0,FORWARD,,
+182,9.1,benign33.example.com,0,FORWARD,,
+183,9.15,benign34.example.com,0,FORWARD,,
+184,9.2,benign35.example.com,0,FORWARD,,
+185,9.25,benign36.example.com,0,FORWARD,,
+186,9.3,benign37.example.com,0,FORWARD,,
+187,9.35,benign38.example.com,0,FORWARD,,
+188,9.4,benign39.example.com,0,FORWARD,,
+189,9.45,benign40.example.com,0,FORWARD,,
+190,9.5,benign41.example.com,0,FORWARD,,
+191,9.55,benign42.example.com,0,FORWARD,,
+192,9.6,benign43.example.com,0,FORWARD,,
+193,9.65,benign44.example.com,0,FORWARD,,
+194,9.7,benign45.example.com,0,FORWARD,,
+195,9.75,benign46.example.com,0,FORWARD,,
+196,9.8,benign47.example.com,0,FORWARD,,
+197,9.85,benign48.example.com,0,FORWARD,,
+198,9.9,benign49.example.com,0,FORWARD,,
+199,9.95,benign50.example.com,0,FORWARD,,
+200,20.0,www.example.com,0,FORWARD,,
+201,20.001667,www.example.com,0,FORWARD,,
+202,20.003333,www.example.com,0,FORWARD,,
+203,20.005,www.example.com,0,FORWARD,,
+204,20.005,other01.example.com,0,FORWARD,,
+205,20.006667,www.example.com,0,FORWARD,,
+206,20.008333,www.example.com,0,TRUNCATE,R1,freq > tau
+207,20.01,www.example.com,0,TRUNCATE,R1,freq > tau
+208,20.011667,www.example.com,0,TRUNCATE,R1,freq > tau
+209,20.013333,www.example.com,0,TRUNCATE,R1,freq > tau
+210,20.015,www.example.com,0,TRUNCATE,R1,freq > tau
+211,20.015,other02.example.com,0,FORWARD,,
+212,20.016667,www.example.com,0,TRUNCATE,R1,freq > tau
+213,20.018333,www.example.com,0,TRUNCATE,R1,freq > tau
+214,20.02,www.example.com,0,TRUNCATE,R1,freq > tau
+215,20.021667,www.example.com,0,TRUNCATE,R1,freq > tau
+216,20.023333,www.example.com,0,TRUNCATE,R1,freq > tau
+217,20.025,www.example.com,0,TRUNCATE,R1,freq > tau
+218,20.025,other03.example.com,0,FORWARD,,
+219,20.026667,www.example.com,0,TRUNCATE,R1,freq > tau
+220,20.028333,www.example.com,0,TRUNCATE,R1,freq > tau
+221,20.03,www.example.com,0,TRUNCATE,R1,freq > tau
+222,20.031667,www.example.com,0,TRUNCATE,R1,freq > tau
+223,20.033333,www.example.com,0,TRUNCATE,R1,freq > tau
+224,20.035,www.example.com,0,TRUNCATE,R1,freq > tau
+225,20.035,other04.example.com,0,FORWARD,,
+226,20.036667,www.example.com,0,TRUNCATE,R1,freq > tau
+227,20.038333,www.example.com,0,TRUNCATE,R1,freq > tau
+228,20.04,www.example.com,0,TRUNCATE,R1,freq > tau
+229,20.041667,www.example.com,0,TRUNCATE,R1,freq > tau
+230,20.043333,www.example.com,0,TRUNCATE,R1,freq > tau
+231,20.045,www.example.com,0,TRUNCATE,R1,freq > tau
+232,20.045,other05.example.com,0,FORWARD,,
+233,20.046667,www.example.com,0,TRUNCATE,R1,freq > tau
+234,20.048333,www.example.com,0,TRUNCATE,R1,freq > tau
+235,20.05,www.example.com,0,TRUNCATE,R1,freq > tau
+236,20.051667,www.example.com,0,TRUNCATE,R1,freq > tau
+237,20.053333,www.example.com,0,TRUNCATE,R1,freq > tau
+238,20.055,www.example.com,0,TRUNCATE,R1,freq > tau
+239,20.055,other06.example.com,0,FORWARD,,
+240,20.056667,www.example.com,0,TRUNCATE,R1,freq > tau
+241,20.058333,www.example.com,0,TRUNCATE,R1,freq > tau
+242,20.06,www.example.com,0,TRUNCATE,R1,freq > tau
+243,20.061667,www.example.com,0,TRUNCATE,R1,freq > tau
+244,20.063333,www.example.com,0,TRUNCATE,R1,freq > tau
+245,20.065,www.example.com,0,TRUNCATE,R1,freq > tau
+246,20.065,other07.example.com,0,FORWARD,,
+247,20.066667,www.example.com,0,TRUNCATE,R1,freq > tau
+248,20.068333,www.example.com,0,TRUNCATE,R1,freq > tau
+249,20.07,www.example.com,0,TRUNCATE,R1,freq > tau
+250,20.071667,www.example.com,0,TRUNCATE,R1,freq > tau
+251,20.073333,www.example.com,0,TRUNCATE,R1,freq > tau
+252,20.075,www.example.com,0,TRUNCATE,R1,freq > tau
+253,20.075,other08.example.com,0,FORWARD,,
+254,20.076667,www.example.com,0,TRUNCATE,R1,freq > tau
+255,20.078333,www.example.com,0,TRUNCATE,R1,freq > tau
+256,20.08,www.example.com,0,TRUNCATE,R1,freq > tau
+257,20.081667,www.example.com,0,TRUNCATE,R1,freq > tau
+258,20.083333,www.example.com,0,TRUNCATE,R1,freq > tau
+259,20.085,www.example.com,0,TRUNCATE,R1,freq > tau
+260,20.085,other09.example.com,0,FORWARD,,
+261,20.086667,www.example.com,0,TRUNCATE,R1,freq > tau
+262,20.088333,www.example.com,0,TRUNCATE,R1,freq > tau
+263,20.09,www.example.com,0,TRUNCATE,R1,freq > tau
+264,20.091667,www.example.com,0,TRUNCATE,R1,freq > tau
+265,20.093333,www.example.com,0,TRUNCATE,R1,freq > tau
+266,20.095,www.example.com,0,TRUNCATE,R1,freq > tau
+267,20.095,other10.example.com,0,FORWARD,,
+268,20.096667,www.example.com,0,TRUNCATE,R1,freq > tau
+269,20.098333,www.example.com,0,TRUNCATE,R1,freq > tau
+270,20.1,www.example.com,0,TRUNCATE,R1,freq > tau
+271,20.101667,www.example.com,0,TRUNCATE,R1,freq > tau
+272,20.103333,www.example.com,0,TRUNCATE,R1,freq > tau
+273,20.105,www.example.com,0,TRUNCATE,R1,freq > tau
+274,20.105,other11.example.com,0,FORWARD,,
+275,20.106667,www.example.com,0,TRUNCATE,R1,freq > tau
+276,20.108333,www.example.com,0,TRUNCATE,R1,freq > tau
+277,20.11,www.example.com,0,TRUNCATE,R1,freq > tau
+278,20.111667,www.example.com,0,TRUNCATE,R1,freq > tau
+279,20.113333,www.example.com,0,TRUNCATE,R1,freq > tau
+280,20.115,www.example.com,0,TRUNCATE,R1,freq > tau
+281,20.115,other12.example.com,0,FORWARD,,
+282,20.116667,www.example.com,0,TRUNCATE,R1,freq > tau
+283,20.118333,www.example.com,0,TRUNCATE,R1,freq > tau
+284,20.12,www.example.com,0,TRUNCATE,R1,freq > tau
+285,20.121667,www.example.com,0,TRUNCATE,R1,freq > tau
+286,20.123333,www.example.com,0,TRUNCATE,R1,freq > tau
+287,20.125,www.example.com,0,TRUNCATE,R1,freq > tau
+288,20.125,other13.example.com,0,FORWARD,,
+289,20.126667,www.example.com,0,TRUNCATE,R1,freq > tau
+290,20.128333,www.example.com,0,TRUNCATE,R1,freq > tau
+291,20.13,www.example.com,0,TRUNCATE,R1,freq > tau
+292,20.131667,www.example.com,0,TRUNCATE,R1,freq > tau
+293,20.133333,www.example.com,0,TRUNCATE,R1,freq > tau
+294,20.135,www.example.com,0,TRUNCATE,R1,freq > tau
+295,20.135,other14.example.com,0,FORWARD,,
+296,20.136667,www.example.com,0,TRUNCATE,R1,freq > tau
+297,20.138333,www.example.com,0,TRUNCATE,R1,freq > tau
+298,20.14,www.example.com,0,TRUNCATE,R1,freq > tau
+299,20.141667,www.example.com,0,TRUNCATE,R1,freq > tau
+300,20.143333,www.example.com,0,TRUNCATE,R1,freq > tau
+301,20.145,www.example.com,0,TRUNCATE,R1,freq > tau
+302,20.145,other15.example.com,0,FORWARD,,
+303,20.146667,www.example.com,0,TRUNCATE,R1,freq > tau
+304,20.148333,www.example.com,0,TRUNCATE,R1,freq > tau
+305,20.15,www.example.com,0,TRUNCATE,R1,freq > tau
+306,20.151667,www.example.com,0,TRUNCATE,R1,freq > tau
+307,20.153333,www.example.com,0,TRUNCATE,R1,freq > tau
+308,20.155,www.example.com,0,TRUNCATE,R1,freq > tau
+309,20.155,other16.example.com,0,FORWARD,,
+310,20.156667,www.example.com,0,TRUNCATE,R1,freq > tau
+311,20.158333,www.example.com,0,TRUNCATE,R1,freq > tau
+312,20.16,www.example.com,0,TRUNCATE,R1,freq > tau
+313,20.161667,www.example.com,0,TRUNCATE,R1,freq > tau
+314,20.163333,www.example.com,0,TRUNCATE,R1,freq > tau
+315,20.165,www.example.com,0,TRUNCATE,R1,freq > tau
+316,20.165,other17.example.com,0,FORWARD,,
+317,20.166667,www.example.com,0,TRUNCATE,R1,freq > tau
+318,20.168333,www.example.com,0,TRUNCATE,R1,freq > tau
+319,20.17,www.example.com,0,TRUNCATE,R1,freq > tau
+320,20.171667,www.example.com,0,TRUNCATE,R1,freq > tau
+321,20.173333,www.example.com,0,TRUNCATE,R1,freq > tau
+322,20.175,www.example.com,0,TRUNCATE,R1,freq > tau
+323,20.175,other18.example.com,0,FORWARD,,
+324,20.176667,www.example.com,0,TRUNCATE,R1,freq > tau
+325,20.178333,www.example.com,0,TRUNCATE,R1,freq > tau
+326,20.18,www.example.com,0,TRUNCATE,R1,freq > tau
+327,20.181667,www.example.com,0,TRUNCATE,R1,freq > tau
+328,20.183333,www.example.com,0,TRUNCATE,R1,freq > tau
+329,20.185,www.example.com,0,TRUNCATE,R1,freq > tau
+330,20.185,other19.example.com,0,FORWARD,,
+331,20.186667,www.example.com,0,TRUNCATE,R1,freq > tau
+332,20.188333,www.example.com,0,TRUNCATE,R1,freq > tau
+333,20.19,www.example.com,0,TRUNCATE,R1,freq > tau
+334,20.191667,www.example.com,0,TRUNCATE,R1,freq > tau
+335,20.193333,www.example.com,0,TRUNCATE,R1,freq > tau
+336,20.195,www.example.com,0,TRUNCATE,R1,freq > tau
+337,20.195,other20.example.com,0,FORWARD,,
+338,20.196667,www.example.com,0,TRUNCATE,R1,freq > tau
+339,20.198333,www.example.com,0,TRUNCATE,R1,freq > tau
+340,20.2,www.example.com,0,TRUNCATE,R1,freq > tau
+341,20.201667,www.example.com,0,TRUNCATE,R1,freq > tau
+342,20.203333,www.example.com,0,TRUNCATE,R1,freq > tau
+343,20.205,www.example.com,0,TRUNCATE,R1,freq > tau
+344,20.205,other21.example.com,0,FORWARD,,
+345,20.206667,www.example.com,0,TRUNCATE,R1,freq > tau
+346,20.208333,www.example.com,0,TRUNCATE,R1,freq > tau
+347,20.21,www.example.com,0,TRUNCATE,R1,freq > tau
+348,20.211667,www.example.com,0,TRUNCATE,R1,freq > tau
+349,20.213333,www.example.com,0,TRUNCATE,R1,freq > tau
+350,20.215,www.example.com,0,TRUNCATE,R1,freq > tau
+351,20.215,other22.example.com,0,FORWARD,,
+352,20.216667,www.example.com,0,TRUNCATE,R1,freq > tau
+353,20.218333,www.example.com,0,TRUNCATE,R1,freq > tau
+354,20.22,www.example.com,0,TRUNCATE,R1,freq > tau
+355,20.221667,www.example.com,0,TRUNCATE,R1,freq > tau
+356,20.223333,www.example.com,0,TRUNCATE,R1,freq > tau
+357,20.225,www.example.com,0,TRUNCATE,R1,freq > tau
+358,20.225,other23.example.com,0,FORWARD,,
+359,20.226667,www.example.com,0,TRUNCATE,R1,freq > tau
+360,20.228333,www.example.com,0,TRUNCATE,R1,freq > tau
+361,20.23,www.example.com,0,TRUNCATE,R1,freq > tau
+362,20.231667,www.example.com,0,TRUNCATE,R1,freq > tau
+363,20.233333,www.example.com,0,TRUNCATE,R1,freq > tau
+364,20.235,www.example.com,0,TRUNCATE,R1,freq > tau
+365,20.235,other24.example.com,0,FORWARD,,
+366,20.236667,www.example.com,0,TRUNCATE,R1,freq > tau
+367,20.238333,www.example.com,0,TRUNCATE,R1,freq > tau
+368,20.24,www.example.com,0,TRUNCATE,R1,freq > tau
+369,20.241667,www.example.com,0,TRUNCATE,R1,freq > tau
+370,20.243333,www.example.com,0,TRUNCATE,R1,freq > tau
+371,20.245,www.example.com,0,TRUNCATE,R1,freq > tau
+372,20.245,other25.example.com,0,FORWARD,,
+373,20.246667,www.example.com,0,TRUNCATE,R1,freq > tau
+374,20.248333,www.example.com,0,TRUNCATE,R1,freq > tau
+375,20.25,www.example.com,0,TRUNCATE,R1,freq > tau
+376,20.251667,www.example.com,0,TRUNCATE,R1,freq > tau
+377,20.253333,www.example.com,0,TRUNCATE,R1,freq > tau
+378,20.255,www.example.com,0,TRUNCATE,R1,freq > tau
+379,20.255,other26.example.com,0,FORWARD,,
+380,20.256667,www.example.com,0,TRUNCATE,R1,freq > tau
+381,20.258333,www.example.com,0,TRUNCATE,R1,freq > tau
+382,20.26,www.example.com,0,TRUNCATE,R1,freq > tau
+383,20.261667,www.example.com,0,TRUNCATE,R1,freq > tau
+384,20.263333,www.example.com,0,TRUNCATE,R1,freq > tau
+385,20.265,www.example.com,0,TRUNCATE,R1,freq > tau
+386,20.265,other27.example.com,0,FORWARD,,
+387,20.266667,www.example.com,0,TRUNCATE,R1,freq > tau
+388,20.268333,www.example.com,0,TRUNCATE,R1,freq > tau
+389,20.27,www.example.com,0,TRUNCATE,R1,freq > tau
+390,20.271667,www.example.com,0,TRUNCATE,R1,freq > tau
+391,20.273333,www.example.com,0,TRUNCATE,R1,freq > tau
+392,20.275,www.example.com,0,TRUNCATE,R1,freq > tau
+393,20.275,other28.example.com,0,FORWARD,,
+394,20.276667,www.example.com,0,TRUNCATE,R1,freq > tau
+395,20.278333,www.example.com,0,TRUNCATE,R1,freq > tau
+396,20.28,www.example.com,0,TRUNCATE,R1,freq > tau
+397,20.281667,www.example.com,0,TRUNCATE,R1,freq > tau
+398,20.283333,www.example.com,0,TRUNCATE,R1,freq > tau
+399,20.285,www.example.com,0,TRUNCATE,R1,freq > tau
+400,20.285,other29.example.com,0,FORWARD,,
+401,20.286667,www.example.com,0,TRUNCATE,R1,freq > tau
+402,20.288333,www.example.com,0,TRUNCATE,R1,freq > tau
+403,20.29,www.example.com,0,TRUNCATE,R1,freq > tau
+404,20.291667,www.example.com,0,TRUNCATE,R1,freq > tau
+405,20.293333,www.example.com,0,TRUNCATE,R1,freq > tau
+406,20.295,www.example.com,0,TRUNCATE,R1,freq > tau
+407,20.295,other30.example.com,0,FORWARD,,
+408,20.296667,www.example.com,0,TRUNCATE,R1,freq > tau
+409,20.298333,www.example.com,0,TRUNCATE,R1,freq > tau
+410,20.3,www.example.com,0,TRUNCATE,R1,freq > tau
+411,20.301667,www.example.com,0,TRUNCATE,R1,freq > tau
+412,20.303333,www.example.com,0,TRUNCATE,R1,freq > tau
+413,20.305,www.example.com,0,TRUNCATE,R1,freq > tau
+414,20.305,other31.example.com,0,FORWARD,,
+415,20.306667,www.example.com,0,TRUNCATE,R1,freq > tau
+416,20.308333,www.example.com,0,TRUNCATE,R1,freq > tau
+417,20.31,www.example.com,0,TRUNCATE,R1,freq > tau
+418,20.311667,www.example.com,0,TRUNCATE,R1,freq > tau
+419,20.313333,www.example.com,0,TRUNCATE,R1,freq > tau
+420,20.315,www.example.com,0,TRUNCATE,R1,freq > tau
+421,20.315,other32.example.com,0,FORWARD,,
+422,20.316667,www.example.com,0,TRUNCATE,R1,freq > tau
+423,20.318333,www.example.com,0,TRUNCATE,R1,freq > tau
+424,20.32,www.example.com,0,TRUNCATE,R1,freq > tau
+425,20.321667,www.example.com,0,TRUNCATE,R1,freq > tau
+426,20.323333,www.example.com,0,TRUNCATE,R1,freq > tau
+427,20.325,www.example.com,0,TRUNCATE,R1,freq > tau
+428,20.325,other33.example.com,0,FORWARD,,
+429,20.326667,www.example.com,0,TRUNCATE,R1,freq > tau
+430,20.328333,www.example.com,0,TRUNCATE,R1,freq > tau
+431,20.33,www.example.com,0,TRUNCATE,R1,freq > tau
+432,20.331667,www.example.com,0,TRUNCATE,R1,freq > tau
+433,20.333333,www.example.com,0,TRUNCATE,R1,freq > tau
+434,20.335,www.example.com,0,TRUNCATE,R1,freq > tau
+435,20.335,other34.example.com,0,FORWARD,,
+436,20.336667,www.example.com,0,TRUNCATE,R1,freq > tau
+437,20.338333,www.example.com,0,TRUNCATE,R1,freq > tau
+438,20.34,www.example.com,0,TRUNCATE,R1,freq > tau
+439,20.341667,www.example.com,0,TRUNCATE,R1,freq > tau
+440,20.343333,www.example.com,0,TRUNCATE,R1,freq > tau
+441,20.345,www.example.com,0,TRUNCATE,R1,freq > tau
+442,20.345,other35.example.com,0,FORWARD,,
+443,20.346667,www.example.com,0,TRUNCATE,R1,freq > tau
+444,20.348333,www.example.com,0,TRUNCATE,R1,freq > tau
+445,20.35,www.example.com,0,TRUNCATE,R1,freq > tau
+446,20.351667,www.example.com,0,TRUNCATE,R1,freq > tau
+447,20.353333,www.example.com,0,TRUNCATE,R1,freq > tau
+448,20.355,www.example.com,0,TRUNCATE,R1,freq > tau
+449,20.355,other36.example.com,0,FORWARD,,
+450,20.356667,www.example.com,0,TRUNCATE,R1,freq > tau
+451,20.358333,www.example.com,0,TRUNCATE,R1,freq > tau
+452,20.36,www.example.com,0,TRUNCATE,R1,freq > tau
+453,20.361667,www.example.com,0,TRUNCATE,R1,freq > tau
+454,20.363333,www.example.com,0,TRUNCATE,R1,freq > tau
+455,20.365,www.example.com,0,TRUNCATE,R1,freq > tau
+456,20.365,other37.example.com,0,FORWARD,,
+457,20.366667,www.example.com,0,TRUNCATE,R1,freq > tau
+458,20.368333,www.example.com,0,TRUNCATE,R1,freq > tau
+459,20.37,www.example.com,0,TRUNCATE,R1,freq > tau
+460,20.371667,www.example.com,0,TRUNCATE,R1,freq > tau
+461,20.373333,www.example.com,0,TRUNCATE,R1,freq > tau
+462,20.375,www.example.com,0,TRUNCATE,R1,freq > tau
+463,20.375,other38.example.com,0,FORWARD,,
+464,20.376667,www.example.com,0,TRUNCATE,R1,freq > tau
+465,20.378333,www.example.com,0,TRUNCATE,R1,freq > tau
+466,20.38,www.example.com,0,TRUNCATE,R1,freq > tau
+467,20.381667,www.example.com,0,TRUNCATE,R1,freq > tau
+468,20.383333,www.example.com,0,TRUNCATE,R1,freq > tau
+469,20.385,www.example.com,0,TRUNCATE,R1,freq > tau
+470,20.385,other39.example.com,0,FORWARD,,
+471,20.386667,www.example.com,0,TRUNCATE,R1,freq > tau
+472,20.388333,www.example.com,0,TRUNCATE,R1,freq > tau
+473,20.39,www.example.com,0,TRUNCATE,R1,freq > tau
+474,20.391667,www.example.com,0,TRUNCATE,R1,freq > tau
+475,20.393333,www.example.com,0,TRUNCATE,R1,freq > tau
+476,20.395,www.example.com,0,TRUNCATE,R1,freq > tau
+477,20.395,other40.example.com,0,FORWARD,,
+478,20.396667,www.example.com,0,TRUNCATE,R1,freq > tau
+479,20.398333,www.example.com,0,TRUNCATE,R1,freq > tau
+480,20.4,www.example.com,0,TRUNCATE,R1,freq > tau
+481,20.401667,www.example.com,0,TRUNCATE,R1,freq > tau
+482,20.403333,www.example.com,0,TRUNCATE,R1,freq > tau
+483,20.405,www.example.com,0,TRUNCATE,R1,freq > tau
+484,20.405,other41.example.com,0,FORWARD,,
+485,20.406667,www.example.com,0,TRUNCATE,R1,freq > tau
+486,20.408333,www.example.com,0,TRUNCATE,R1,freq > tau
+487,20.41,www.example.com,0,TRUNCATE,R1,freq > tau
+488,20.411667,www.example.com,0,TRUNCATE,R1,freq > tau
+489,20.413333,www.example.com,0,TRUNCATE,R1,freq > tau
+490,20.415,www.example.com,0,TRUNCATE,R1,freq > tau
+491,20.415,other42.example.com,0,FORWARD,,
+492,20.416667,www.example.com,0,TRUNCATE,R1,freq > tau
+493,20.418333,www.example.com,0,TRUNCATE,R1,freq > tau
+494,20.42,www.example.com,0,TRUNCATE,R1,freq > tau
+495,20.421667,www.example.com,0,TRUNCATE,R1,freq > tau
+496,20.423333,www.example.com,0,TRUNCATE,R1,freq > tau
+497,20.425,www.example.com,0,TRUNCATE,R1,freq > tau
+498,20.425,other43.example.com,0,FORWARD,,
+499,20.426667,www.example.com,0,TRUNCATE,R1,freq > tau
+500,20.428333,www.example.com,0,TRUNCATE,R1,freq > tau
+501,20.43,www.example.com,0,TRUNCATE,R1,freq > tau
+502,20.431667,www.example.com,0,TRUNCATE,R1,freq > tau
+503,20.433333,www.example.com,0,TRUNCATE,R1,freq > tau
+504,20.435,www.example.com,0,TRUNCATE,R1,freq > tau
+505,20.435,other44.example.com,0,FORWARD,,
+506,20.436667,www.example.com,0,TRUNCATE,R1,freq > tau
+507,20.438333,www.example.com,0,TRUNCATE,R1,freq > tau
+508,20.44,www.example.com,0,TRUNCATE,R1,freq > tau
+509,20.441667,www.example.com,0,TRUNCATE,R1,freq > tau
+510,20.443333,www.example.com,0,TRUNCATE,R1,freq > tau
+511,20.445,www.example.com,0,TRUNCATE,R1,freq > tau
+512,20.445,other45.example.com,0,FORWARD,,
+513,20.446667,www.example.com,0,TRUNCATE,R1,freq > tau
+514,20.448333,www.example.com,0,TRUNCATE,R1,freq > tau
+515,20.45,www.example.com,0,TRUNCATE,R1,freq > tau
+516,20.451667,www.example.com,0,TRUNCATE,R1,freq > tau
+517,20.453333,www.example.com,0,TRUNCATE,R1,freq > tau
+518,20.455,www.example.com,0,TRUNCATE,R1,freq > tau
+519,20.455,other46.example.com,0,FORWARD,,
+520,20.456667,www.example.com,0,TRUNCATE,R1,freq > tau
+521,20.458333,www.example.com,0,TRUNCATE,R1,freq > tau
+522,20.46,www.example.com,0,TRUNCATE,R1,freq > tau
+523,20.461667,www.example.com,0,TRUNCATE,R1,freq > tau
+524,20.463333,www.example.com,0,TRUNCATE,R1,freq > tau
+525,20.465,www.example.com,0,TRUNCATE,R1,freq > tau
+526,20.465,other47.example.com,0,FORWARD,,
+527,20.466667,www.example.com,0,TRUNCATE,R1,freq > tau
+528,20.468333,www.example.com,0,TRUNCATE,R1,freq > tau
+529,20.47,www.example.com,0,TRUNCATE,R1,freq > tau
+530,20.471667,www.example.com,0,TRUNCATE,R1,freq > tau
+531,20.473333,www.example.com,0,TRUNCATE,R1,freq > tau
+532,20.475,www.example.com,0,TRUNCATE,R1,freq > tau
+533,20.475,other48.example.com,0,FORWARD,,
+534,20.476667,www.example.com,0,TRUNCATE,R1,freq > tau
+535,20.478333,www.example.com,0,TRUNCATE,R1,freq > tau
+536,20.48,www.example.com,0,TRUNCATE,R1,freq > tau
+537,20.481667,www.example.com,0,TRUNCATE,R1,freq > tau
+538,20.483333,www.example.com,0,TRUNCATE,R1,freq > tau
+539,20.485,www.example.com,0,TRUNCATE,R1,freq > tau
+540,20.485,other49.example.com,0,FORWARD,,
+541,20.486667,www.example.com,0,TRUNCATE,R1,freq > tau
+542,20.488333,www.example.com,0,TRUNCATE,R1,freq > tau
+543,20.49,www.example.com,0,TRUNCATE,R1,freq > tau
+544,20.491667,www.example.com,0,TRUNCATE,R1,freq > tau
+545,20.493333,www.example.com,0,TRUNCATE,R1,freq > tau
+546,20.495,www.example.com,0,TRUNCATE,R1,freq > tau
+547,20.495,other50.example.com,0,FORWARD,,
+548,20.496667,www.example.com,0,TRUNCATE,R1,freq > tau
+549,20.498333,www.example.com,0,TRUNCATE,R1,freq > tau
+550,40.0,popular.example.com,0,FORWARD,,
+551,40.015,other01.example.com,0,FORWARD,,
+552,40.045,other02.example.com,0,FORWARD,,
+553,40.05,popular.example.com,0,FORWARD,,
+554,40.075,other03.example.com,0,FORWARD,,
+555,40.1,popular.example.com,0,FORWARD,,
+556,40.105,other04.example.com,0,FORWARD,,
+557,40.135,other05.example.com,0,FORWARD,,
+558,40.15,popular.example.com,0,FORWARD,,
+559,40.165,other06.example.com,0,FORWARD,,
+560,40.195,other07.example.com,0,FORWARD,,
+561,40.2,popular.example.com,0,FORWARD,,
+562,40.225,other08.example.com,0,FORWARD,,
+563,40.25,popular.example.com,0,TRUNCATE,R1,freq > tau
+564,40.255,other09.example.com,0,FORWARD,,
+565,40.285,other10.example.com,0,FORWARD,,
+566,40.3,popular.example.com,0,TRUNCATE,R1,freq > tau
+567,40.315,other11.example.com,0,FORWARD,,
+568,40.345,other12.example.com,0,FORWARD,,
+569,40.35,popular.example.com,0,TRUNCATE,R1,freq > tau
+570,40.375,other13.example.com,0,FORWARD,,
+571,40.4,popular.example.com,0,TRUNCATE,R1,freq > tau
+572,40.405,other14.example.com,0,FORWARD,,
+573,40.435,other15.example.com,0,FORWARD,,
+574,40.45,popular.example.com,0,TRUNCATE,R1,freq > tau
+575,40.465,other16.example.com,0,FORWARD,,
+576,40.495,other17.example.com,0,FORWARD,,
+577,40.5,popular.example.com,0,TRUNCATE,R1,freq > tau
+578,40.525,other18.example.com,0,FORWARD,,
+579,40.55,popular.example.com,0,TRUNCATE,R1,freq > tau
+580,40.555,other19.example.com,0,FORWARD,,
+581,40.585,other20.example.com,0,FORWARD,,
+582,40.6,popular.example.com,0,TRUNCATE,R1,freq > tau
+583,40.615,other21.example.com,0,FORWARD,,
+584,40.645,other22.example.com,0,FORWARD,,
+585,40.65,popular.example.com,0,TRUNCATE,R1,freq > tau
+586,40.675,other23.example.com,0,FORWARD,,
+587,40.7,popular.example.com,0,TRUNCATE,R1,freq > tau
+588,40.705,other24.example.com,0,FORWARD,,
+589,40.735,other25.example.com,0,FORWARD,,
+590,40.75,popular.example.com,0,TRUNCATE,R1,freq > tau
+591,40.765,other26.example.com,0,FORWARD,,
+592,40.795,other27.example.com,0,FORWARD,,
+593,40.8,popular.example.com,0,TRUNCATE,R1,freq > tau
+594,40.825,other28.example.com,0,FORWARD,,
+595,40.85,popular.example.com,0,TRUNCATE,R1,freq > tau
+596,40.855,other29.example.com,0,FORWARD,,
+597,40.885,other30.example.com,0,FORWARD,,
+598,40.9,popular.example.com,0,TRUNCATE,R1,freq > tau
+599,40.95,popular.example.com,0,TRUNCATE,R1,freq > tau
+600,60.0,nofrag01.example.com,0,FORWARD,,
+601,60.05,nofrag02.example.com,0,FORWARD,,
+602,60.1,nofrag03.example.com,0,FORWARD,,
+603,60.15,nofrag04.example.com,0,FORWARD,,
+604,60.2,nofrag05.example.com,0,FORWARD,,
+605,60.25,nofrag06.example.com,0,FORWARD,,
+606,60.3,nofrag07.example.com,0,FORWARD,,
+607,60.35,nofrag08.example.com,0,FORWARD,,
+608,60.4,nofrag09.example.com,0,FORWARD,,
+609,60.45,nofrag10.example.com,0,FORWARD,,
+610,60.5,nofrag11.example.com,0,FORWARD,,
+611,60.55,nofrag12.example.com,0,FORWARD,,
+612,60.6,nofrag13.example.com,0,FORWARD,,
+613,60.65,nofrag14.example.com,0,FORWARD,,
+614,60.7,nofrag15.example.com,0,FORWARD,,
+615,60.75,nofrag16.example.com,0,FORWARD,,
+616,60.8,nofrag17.example.com,0,FORWARD,,
+617,60.85,nofrag18.example.com,0,FORWARD,,
+618,60.9,nofrag19.example.com,0,FORWARD,,
+619,60.95,nofrag20.example.com,0,FORWARD,,
+620,61.0,big01.example.com,0,TRUNCATE,R2,first fragment
+621,61.01,,32,DROP,R2,later fragment
+622,61.02,,64,DROP,R2,later fragment
+623,61.1,big02.example.com,0,TRUNCATE,R2,first fragment
+624,61.11,,32,DROP,R2,later fragment
+625,61.12,,64,DROP,R2,later fragment
+626,61.2,big03.example.com,0,TRUNCATE,R2,first fragment
+627,61.21,,32,DROP,R2,later fragment
+628,61.22,,64,DROP,R2,later fragment
+629,61.3,big04.example.com,0,TRUNCATE,R2,first fragment
+630,61.31,,32,DROP,R2,later fragment
+631,61.32,,64,DROP,R2,later fragment
+632,61.4,big05.example.com,0,TRUNCATE,R2,first fragment
+633,61.41,,32,DROP,R2,later fragment
+634,61.42,,64,DROP,R2,later fragment
+635,61.5,big06.example.com,0,TRUNCATE,R2,first fragment
+636,61.51,,32,DROP,R2,later fragment
+637,61.52,,64,DROP,R2,later fragment
+638,61.6,big07.example.com,0,TRUNCATE,R2,first fragment
+639,61.61,,32,DROP,R2,later fragment
+640,61.62,,64,DROP,R2,later fragment
+641,61.7,big08.example.com,0,TRUNCATE,R2,first fragment
+642,61.71,,32,DROP,R2,later fragment
+643,61.72,,64,DROP,R2,later fragment
+644,61.8,big09.example.com,0,TRUNCATE,R2,first fragment
+645,61.81,,32,DROP,R2,later fragment
+646,61.82,,64,DROP,R2,later fragment
+647,61.9,big10.example.com,0,TRUNCATE,R2,first fragment
+648,61.91,,32,DROP,R2,later fragment
+649,61.92,,64,DROP,R2,later fragment
+650,62.0,big11.example.com,0,TRUNCATE,R2,first fragment
+651,62.01,,32,DROP,R2,later fragment
+652,62.02,,64,DROP,R2,later fragment
+653,62.1,big12.example.com,0,TRUNCATE,R2,first fragment
+654,62.11,,32,DROP,R2,later fragment
+655,62.12,,64,DROP,R2,later fragment
+656,62.2,big13.example.com,0,TRUNCATE,R2,first fragment
+657,62.21,,32,DROP,R2,later fragment
+658,62.22,,64,DROP,R2,later fragment
+659,62.3,big14.example.com,0,TRUNCATE,R2,first fragment
+660,62.31,,32,DROP,R2,later fragment
+661,62.32,,64,DROP,R2,later fragment
+662,62.4,big15.example.com,0,TRUNCATE,R2,first fragment
+663,62.41,,32,DROP,R2,later fragment
+664,62.42,,64,DROP,R2,later fragment
+665,62.5,big16.example.com,0,TRUNCATE,R2,first fragment
+666,62.51,,32,DROP,R2,later fragment
+667,62.52,,64,DROP,R2,later fragment
+668,62.6,big17.example.com,0,TRUNCATE,R2,first fragment
+669,62.61,,32,DROP,R2,later fragment
+670,62.62,,64,DROP,R2,later fragment
+671,62.7,big18.example.com,0,TRUNCATE,R2,first fragment
+672,62.71,,32,DROP,R2,later fragment
+673,62.72,,64,DROP,R2,later fragment
+674,62.8,big19.example.com,0,TRUNCATE,R2,first fragment
+675,62.81,,32,DROP,R2,later fragment
+676,62.82,,64,DROP,R2,later fragment
+677,62.9,big20.example.com,0,TRUNCATE,R2,first fragment
+678,62.91,,32,DROP,R2,later fragment
+679,62.92,,64,DROP,R2,later fragment
+680,63.0,,32,DROP,R2,later fragment
+681,63.05,,32,DROP,R2,later fragment
+682,63.1,,32,DROP,R2,later fragment
+683,63.15,,32,DROP,R2,later fragment
+684,63.2,,32,DROP,R2,later fragment
+685,63.25,,32,DROP,R2,later fragment
+686,63.3,,32,DROP,R2,later fragment
+687,63.35,,32,DROP,R2,later fragment
+688,63.4,,32,DROP,R2,later fragment
+689,63.45,,32,DROP,R2,later fragment
+690,63.5,,32,DROP,R2,later fragment
+691,63.55,,32,DROP,R2,later fragment
+692,63.6,,32,DROP,R2,later fragment
+693,63.65,,32,DROP,R2,later fragment
+694,63.7,,32,DROP,R2,later fragment
+695,63.75,,32,DROP,R2,later fragment
+696,63.8,,32,DROP,R2,later fragment
+697,63.85,,32,DROP,R2,later fragment
+698,63.9,,32,DROP,R2,later fragment
+699,63.95,,32,DROP,R2,later fragment
+700,80.0,www.example.com,0,FORWARD,,
+701,80.25,www.example.com,0,FORWARD,,
+702,80.5,www.example.com,0,FORWARD,,
+703,80.75,www.example.com,0,FORWARD,,
+704,81.0,www.example.com,0,FORWARD,,
+705,81.25,www.example.com,0,FORWARD,,
+706,81.5,www.example.com,0,FORWARD,,
+707,81.75,www.example.com,0,FORWARD,,
+708,82.0,www.example.com,0,FORWARD,,
+709,82.25,www.example.com,0,FORWARD,,
+710,82.5,www.example.com,0,FORWARD,,
+711,82.75,www.example.com,0,FORWARD,,
+712,83.0,www.example.com,0,FORWARD,,
+713,83.25,www.example.com,0,FORWARD,,
+714,83.5,www.example.com,0,FORWARD,,
+715,83.75,www.example.com,0,FORWARD,,
+716,84.0,www.example.com,0,FORWARD,,
+717,84.25,www.example.com,0,FORWARD,,
+718,84.5,www.example.com,0,FORWARD,,
+719,84.75,www.example.com,0,FORWARD,,
+720,85.0,www.example.com,0,FORWARD,,
+721,85.25,www.example.com,0,FORWARD,,
+722,85.5,www.example.com,0,FORWARD,,
+723,85.75,www.example.com,0,FORWARD,,
+724,86.0,www.example.com,0,FORWARD,,
+725,86.25,www.example.com,0,FORWARD,,
+726,86.5,www.example.com,0,FORWARD,,
+727,86.75,www.example.com,0,FORWARD,,
+728,87.0,www.example.com,0,FORWARD,,
+729,87.25,www.example.com,0,FORWARD,,
+730,87.5,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+731,87.75,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+732,88.0,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+733,88.25,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+734,88.5,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+735,88.75,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+736,89.0,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+737,89.25,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+738,89.5,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+739,89.75,example.net,0,TRUNCATE,R3,additional bank.com out of bailiwick
+740,90.0,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+741,90.25,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+742,90.5,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+743,90.75,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+744,91.0,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+745,91.25,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+746,91.5,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+747,91.75,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+748,92.0,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+749,92.25,www.example.com,0,TRUNCATE,R3,additional ns1.example.com out of bailiwick
+750,92.5,example.com,0,FORWARD,,
+751,92.75,example.com,0,FORWARD,,
+752,93.0,example.com,0,FORWARD,,
+753,93.25,example.com,0,FORWARD,,
+754,93.5,example.com,0,FORWARD,,

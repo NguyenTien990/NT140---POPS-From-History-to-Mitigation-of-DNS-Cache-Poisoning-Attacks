@@ -1,0 +1,5 @@
+tau: 5
+window: 1.0
+cms_d: 5
+cms_w: 200
+seed: 42
