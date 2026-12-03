@@ -41,9 +41,9 @@ def test_later_fragment_alone_is_dropped():
 def test_later_fragment_before_first_fragment_is_dropped():
     f = _frags()
     r = Rule2V2()
-    assert r.check(_ev(f[1], 1.0)) is not None     # đến trước
-    assert r.check(_ev(f[0], 1.01)) is None        # mảnh đầu thật đến sau
-    assert r.check(_ev(f[2], 1.02)) is None        # mảnh sau thật đúng thứ tự thì cho qua
+    assert r.check(_ev(f[1], 1.0)) is not None
+    assert r.check(_ev(f[0], 1.01)) is None
+    assert r.check(_ev(f[2], 1.02)) is None
 
 
 def test_first_fragment_older_than_timeout_then_later_is_dropped():

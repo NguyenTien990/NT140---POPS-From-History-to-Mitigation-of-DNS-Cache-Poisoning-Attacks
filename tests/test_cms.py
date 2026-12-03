@@ -68,8 +68,7 @@ def test_08_counter_saturates_at_max_count():
     assert cms.estimate("www.example.com") == 15
 
 
-# Test 11: ép bảng băm theo mục 5 của 02-dac-ta-CountMinSketch.md (d=3, w=4).
-# Key được ánh xạ thành ký tự đơn để bảng băm tra cứu trực tiếp.
+# Key là ký tự đơn để bảng băm tra cứu trực tiếp.
 HAND_TABLE = {"a": (1, 2, 0), "b": (1, 3, 3), "c": (2, 2, 1)}
 
 
@@ -79,6 +78,6 @@ def test_11_hand_computed_example(monkeypatch):
         CountMinSketch, "_idx", lambda self, i, x: HAND_TABLE[chr(x)][i]
     )
     cms = CountMinSketch(3, 4)
-    for k in "aabca":  # chuỗi Add: a, a, b, c, a
+    for k in "aabca":
         cms.add(k)
     assert [cms.estimate(k) for k in "abc"] == [3, 1, 1]

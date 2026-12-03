@@ -22,16 +22,16 @@ def test_09_sixth_packet_same_domain_is_truncated():
 
 def test_10_window_resets_exactly_at_W():
     r = Rule1(Config(window=1.0))
-    r.check(ev(0.0))                       # t0 = 0.0, đếm 1
+    r.check(ev(0.0))
     assert r.cms.estimate(QNAME) == 1
-    r.check(ev(0.999))                     # 0.999 < W: chưa reset, đếm 2
+    r.check(ev(0.999))
     assert r.cms.estimate(QNAME) == 2
-    r.check(ev(1.0))                       # 1.0 >= W: reset rồi add, đếm 1
+    r.check(ev(1.0))
     assert r.cms.estimate(QNAME) == 1
 
 
 def test_extra_qname_none_is_not_counted():
-    # Bổ sung ngoài 11 test bắt buộc: mảnh sau (qname None) không được đếm.
+    # Mảnh sau (qname None) không được đếm.
     r = Rule1(Config())
     assert r.check(ev(0.0, qname=None)) is None
     assert r.cms.estimate(QNAME) == 0

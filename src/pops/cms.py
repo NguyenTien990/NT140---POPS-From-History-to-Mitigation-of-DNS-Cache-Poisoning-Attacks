@@ -1,4 +1,4 @@
-"""Count-Min Sketch với băm blake2b + họ pairwise (xem 02-dac-ta-CountMinSketch.md, mục 8-9)."""
+"""Count-Min Sketch với băm blake2b và họ hàm pairwise."""
 import random
 from hashlib import blake2b
 
@@ -28,13 +28,11 @@ class CountMinSketch:
         x = self._to_int(key)
         for i in range(self.d):
             j = self._idx(i, x)
-            self.C[i][j] = min(self.C[i][j] + delta, self.max_count)  # bão hoà, không tràn
+            self.C[i][j] = min(self.C[i][j] + delta, self.max_count)
 
     def estimate(self, key: str) -> int:
         x = self._to_int(key)
         return min(self.C[i][self._idx(i, x)] for i in range(self.d))
 
     def reset(self) -> None:
-        for row in self.C:
-            for j in range(self.w):
-                row[j] = 0
+        self.C = [[0] * self.w for _ in range(self.d)]

@@ -41,9 +41,7 @@ def test_question_is_preserved_byte_for_byte():
     orig = _response()
     out = truncate(bytes(orig))
     out_dns = bytes(IP(out)[UDP].payload)
-    qd = orig[DNS].qd
-    qd = qd[0] if isinstance(qd, list) else qd   # scapy 2.8: qd là PacketListField
-    assert out_dns[12:] == bytes(qd)
+    assert out_dns[12:] == bytes(orig[DNS].qd[0])
 
 
 def test_raw_input_is_not_modified():
@@ -61,13 +59,12 @@ def test_first_fragment_from_fragment_function_is_truncated():
     dns = _dns_of(out)
     assert dns.tc == 1
     assert dns.ancount == 0 and dns.nscount == 0 and dns.arcount == 0
-    q = dns.qd[0] if isinstance(dns.qd, list) else dns.qd
-    assert q.qname == b"www.example.com."
+    assert dns.qd[0].qname == b"www.example.com."
 
 
 def test_compression_pointer_in_question_raises():
     hdr = struct.pack("!HHHHHH", 0x1234, 0x8180, 1, 0, 0, 0)
-    question = b"\xc0\x0c" + b"\x00\x01\x00\x01"   # con trỏ nén trong question
+    question = b"\xc0\x0c" + b"\x00\x01\x00\x01"
     raw = bytes(IP(src=SRV, dst=CLI) / UDP(sport=53, dport=33333) / (hdr + question))
     with pytest.raises(ValueError):
         truncate(raw)

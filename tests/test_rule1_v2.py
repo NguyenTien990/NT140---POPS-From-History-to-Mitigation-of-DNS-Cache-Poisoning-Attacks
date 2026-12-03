@@ -29,7 +29,7 @@ def test_sixth_distinct_txid_same_query_is_flagged():
 def test_repeated_same_triplet_does_not_increase_count():
     r = Rule1V2(Config(tau=5))
     for i in range(50):
-        # cùng (qname, dport, txid) lặp 50 lần: chỉ được đếm một lần
+        # Bộ lặp lại không tăng số đếm
         assert r.check(ev(ts=i * 0.01, txid=7)) is None
     assert r.cms.estimate(f"{QNAME}|33333") == 1
 
@@ -38,7 +38,7 @@ def test_window_reset_clears_seen_and_counts():
     r = Rule1V2(Config(tau=5, window=1.0))
     for i in range(5):
         r.check(ev(ts=0.0, txid=i))
-    assert r.check(ev(ts=1.0, txid=99)) is None      # đủ W: reset, đếm lại từ 1
+    assert r.check(ev(ts=1.0, txid=99)) is None
     assert r.cms.estimate(f"{QNAME}|33333") == 1
 
 

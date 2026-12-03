@@ -6,7 +6,6 @@ from scapy.utils import rdpcap, wrpcap
 
 from pops import metrics as metrics_mod
 from pops import mitigation, pipeline
-from pops.pipeline import run
 from pops.types import Action, Config
 
 SRV, CLI = "192.0.2.53", "198.51.100.10"
@@ -36,9 +35,9 @@ def test_drop_is_not_overwritten_and_mitigation_not_called(tmp_path, monkeypatch
     monkeypatch.setattr(mitigation, "truncate", lambda raw: calls.append(raw) or b"")
     frags = fragment(_big("www.example.com", 0x2222), fragsize=256)
     pcap = tmp_path / "drop.pcap"
-    _write(pcap, [frags[1]])          # mảnh sau đứng một mình
-    results = run(pcap, Config())
-    ev, v = results[0]
+    _write(pcap, [frags[1]])
+    results = pipeline.process(pcap, Config())
+    v = results[0][1]
     assert v.action == Action.DROP
     assert v.rule == "R2"
     assert v.reason == "later fragment"
@@ -48,13 +47,13 @@ def test_drop_is_not_overwritten_and_mitigation_not_called(tmp_path, monkeypatch
 def test_rule1_still_counts_when_rule2_truncates_first_fragment(tmp_path):
     frags = fragment(_big("www.example.com", 0x2222), fragsize=256)
     pcap = tmp_path / "cms.pcap"
-    _write(pcap, [frags[0],                                   # mảnh đầu: R2 → TRUNCATE
+    _write(pcap, [frags[0],
                   _resp("www.example.com", txid=0x3333,
                         an=DNSRR(rrname="www.example.com", type="A", rdata="192.0.2.9"))])
-    results = run(pcap, Config(tau=1))
+    results = pipeline.process(pcap, Config(tau=1))
     first, second = results[0][1], results[1][1]
     assert first.action == Action.TRUNCATE and first.rule == "R2"
-    assert first.reason == "first fragment"      # R1 chưa vượt tau sau gói đầu
+    assert first.reason == "first fragment"
     # gói thứ 2 vượt tau chỉ khi R1 đã đếm mảnh đầu (count 2 > 1)
     assert second.action == Action.TRUNCATE and second.rule == "R1"
     assert second.reason == "freq > tau"
@@ -64,11 +63,11 @@ def test_rule_order_is_r2_then_r1_then_r3(tmp_path):
     frags = fragment(_big("www.example.com", 0x2222), fragsize=256)
     pcap = tmp_path / "order.pcap"
     _write(pcap, [
-        frags[0],                                             # R2 + R1 (tau=0)
+        frags[0],
         _resp("www.example.com", txid=0x4444,
-              an=DNSRR(rrname="bank.com", type="A", rdata="203.0.113.66")),  # R1 + R3
+              an=DNSRR(rrname="bank.com", type="A", rdata="203.0.113.66")),
     ])
-    results = run(pcap, Config(tau=0))
+    results = pipeline.process(pcap, Config(tau=0))
     first, second = results[0][1], results[1][1]
     assert first.rule == "R2"
     assert first.reason == "first fragment; freq > tau"
@@ -81,7 +80,7 @@ def test_truncate_failure_becomes_drop(tmp_path):
     frags = fragment(_big("www.example.com", 0x2222), fragsize=24)
     pcap = tmp_path / "short.pcap"
     _write(pcap, [frags[0]])
-    v = run(pcap, Config())[0][1]
+    v = pipeline.process(pcap, Config())[0][1]
     assert v.action == Action.DROP
     assert v.rule == "R2"
     assert "truncate lỗi" in v.reason
@@ -129,7 +128,7 @@ def test_attack_forwarded_counts_forwarded_attacks_after_detection(tmp_path):
         _resp("example.com", txid=0x2222,
               an=DNSRR(rrname="evilexample.com", type="A", rdata="203.0.113.66")),
     ])
-    results = pipeline._process(pcap, Config())
+    results = pipeline.process(pcap, Config())
     assert results[0][1].action == Action.TRUNCATE
     assert results[1][1].action == Action.FORWARD
     labels = {0: ("attack", "af"), 1: ("attack", "af")}

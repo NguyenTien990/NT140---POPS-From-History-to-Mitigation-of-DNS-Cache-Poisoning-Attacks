@@ -1,10 +1,4 @@
-"""Đo trade-off của hai biến thể cải tiến [NHÓM ĐO].
-
-- max_seen: kích thước lớn nhất của tập seen trong Rℓ1 v2 (đọc qua thuộc tính Rule1V2.max_seen).
-- max_table: kích thước lớn nhất của bảng trạng thái trong Rℓ2 v2 (Rule2V2.max_table).
-- time_ms_baseline / time_ms_improved: thời gian chạy toàn bộ pipeline (đọc PCAP + rule + mitigation).
-Mỗi kịch bản đo một lần, máy đo ghi trong results/sweep_notes.md.
-"""
+"""Đo trade-off của hai biến thể: kích thước tập seen, bảng trạng thái và thời gian pipeline."""
 import csv
 import sys
 import time
@@ -32,10 +26,10 @@ def measure(data_dir: Path, cfg) -> list:
             r1.check(ev)
             r2.check(ev)
         t0 = time.perf_counter()
-        pipeline._process(path, cfg, "baseline")
+        pipeline.process(path, cfg, "baseline")
         t_base = (time.perf_counter() - t0) * 1000.0
         t0 = time.perf_counter()
-        pipeline._process(path, cfg, "improved")
+        pipeline.process(path, cfg, "improved")
         t_imp = (time.perf_counter() - t0) * 1000.0
         rows.append({"scenario": k, "packets": len(events), "max_seen": r1.max_seen,
                      "max_table": r2.max_table, "time_ms_baseline": t_base,
@@ -53,11 +47,7 @@ def main() -> int:
         w.writeheader()
         for r in rows:
             w.writerow({k: (f"{r[k]:.1f}" if isinstance(r[k], float) else r[k]) for k in COLUMNS})
-    for r in rows:
-        print(f"{r['scenario']} packets={r['packets']} max_seen={r['max_seen']} "
-              f"max_table={r['max_table']} base_ms={r['time_ms_baseline']:.1f} "
-              f"imp_ms={r['time_ms_improved']:.1f}")
-    print(f"written: {out}")
+    print(f"Wrote {len(rows)} rows to {out}")
     return 0
 
 
