@@ -1,4 +1,4 @@
-"""Rℓ3 baseline (Alg. 4): kiểm tra bailiwick bằng EndsWith, chỉ xét tên bản ghi."""
+"""R3 (Alg. 4): kiểm tra bailiwick bằng EndsWith, chỉ xét tên bản ghi."""
 from typing import Optional
 
 from pops.types import Action, DnsEvent, Verdict

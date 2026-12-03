@@ -1,4 +1,4 @@
-"""In nội dung gói trước và sau POPS: python tools/show_pkt.py k2 5 6 [--variant improved]"""
+"""In nội dung gói trước và sau POPS: python tools/show_pkt.py k2 5 6"""
 import argparse
 import csv
 import socket
@@ -70,9 +70,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("scenario")
     ap.add_argument("ids", nargs="+", type=int)
-    ap.add_argument("--variant", default="baseline")
     a = ap.parse_args()
-    tag = a.scenario + ("" if a.variant == "baseline" else "_" + a.variant)
+    tag = a.scenario
     pin = read_pcap(f"data/{a.scenario}.pcap")
     pout = read_pcap(f"results/{tag}_out.pcap")
     rows = list(csv.DictReader(open(f"results/{tag}_verdicts.csv", encoding="utf-8")))

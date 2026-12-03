@@ -1,4 +1,4 @@
-"""Quét tham số Rℓ1 (d, w, τ, W) trên K2, K3, K7; chỉ chạy Rℓ1, offline."""
+"""Quét tham số R1 (d, w, τ, W) trên K2, K3, K7; chỉ chạy R1, offline."""
 import argparse
 import csv
 import itertools
@@ -32,13 +32,13 @@ FORWARD = Verdict(Action.FORWARD, None, "")
 
 
 def _rule1_metrics(events: List[DnsEvent], labels, cfg: Config):
-    """Chỉ chạy Rℓ1 rồi tính metrics."""
+    """Chỉ chạy R1 rồi tính metrics."""
     r1 = Rule1(cfg)
     return metrics.compute([(ev, r1.check(ev) or FORWARD, None) for ev in events], labels, 1.0)
 
 
 def _count_flags(events: List[DnsEvent], cfg: Config) -> int:
-    """Không giữ danh sách kết quả, để thời gian và RAM đo được chỉ là của Rℓ1."""
+    """Không giữ danh sách kết quả, để thời gian và RAM đo được chỉ là của R1."""
     r1 = Rule1(cfg)
     return sum(r1.check(ev) is not None for ev in events)
 
@@ -126,7 +126,7 @@ def make_figures(rows, out_dir) -> List[Path]:
     ax.set_xlabel("d (số hàng băm)")
     ax.set_ylabel("fp_k7 (tỷ lệ gói benign bị gắn cờ)")
     ax.legend()
-    paths.append(_save(fig, ax, "Báo nhầm Rℓ1 trên K7 theo d (τ = 5, W = 1.0)",
+    paths.append(_save(fig, ax, "Báo nhầm R1 trên K7 theo d (τ = 5, W = 1.0)",
                        out_dir / "fig_fp_k7_theo_d.png"))
 
     fig, ax = plt.subplots(figsize=(7, 4.5))
@@ -143,7 +143,7 @@ def make_figures(rows, out_dir) -> List[Path]:
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
     ax.legend(h1 + h2, l1 + l2, loc="upper right")
-    paths.append(_save(fig, ax, "Báo nhầm Rℓ1 trên K7 theo w (d = 5, τ = 5, W = 1.0)",
+    paths.append(_save(fig, ax, "Báo nhầm R1 trên K7 theo w (d = 5, τ = 5, W = 1.0)",
                        out_dir / "fig_fp_k7_theo_w.png"))
 
     fig, ax = plt.subplots(figsize=(7, 4.5))
@@ -158,7 +158,7 @@ def make_figures(rows, out_dir) -> List[Path]:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Quét tham số Rℓ1 (d, w, τ, W).")
+    ap = argparse.ArgumentParser(description="Quét tham số R1 (d, w, τ, W).")
     ap.add_argument("--data", type=Path, default=ROOT / "data")
     ap.add_argument("--out", type=Path, default=ROOT / "results")
     args = ap.parse_args(argv)

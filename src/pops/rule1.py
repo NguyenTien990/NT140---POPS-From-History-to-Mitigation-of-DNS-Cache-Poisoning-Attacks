@@ -1,4 +1,4 @@
-"""Rℓ1 baseline: đếm qname bằng CMS trong cửa sổ W (Alg. 2)."""
+"""R1: đếm qname bằng CMS trong cửa sổ W (Alg. 2)."""
 from typing import Optional
 
 from pops.cms import CountMinSketch

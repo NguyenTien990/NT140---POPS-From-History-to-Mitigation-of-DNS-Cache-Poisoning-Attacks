@@ -1,4 +1,4 @@
-"""Pipeline (Alg. 1): Rℓ2 → (DROP thì dừng) → Rℓ1 → Rℓ3; có rule nào khớp thì TRUNCATE.
+"""Pipeline (Alg. 1): R2 → (DROP thì dừng) → R1 → R3; có rule nào khớp thì TRUNCATE.
 [GIẢ ĐỊNH] Bài báo không nêu thứ tự áp rule."""
 import argparse
 import csv
@@ -11,32 +11,21 @@ import yaml
 from scapy.layers.inet import IP
 from scapy.utils import wrpcap
 
-from pops import metrics, mitigation, rule1, rule1_v2, rule2, rule2_v2, rule3, rule3_v2
+from pops import metrics, mitigation, rule1, rule2, rule3
 from pops.parser import read_pcap
 from pops.types import Action, Config, Result, Verdict
 
-VARIANTS = ("baseline", "improved")
 
-
-def _rules(variant: str, cfg: Config):
-    """(Rℓ2, Rℓ1, Rℓ3); rule có trạng thái được tạo mới mỗi lần chạy."""
-    if variant == "baseline":
-        return rule2.check, rule1.Rule1(cfg).check, rule3.check
-    if variant == "improved":
-        return rule2_v2.Rule2V2().check, rule1_v2.Rule1V2(cfg).check, rule3_v2.check
-    raise ValueError(f"variant không hợp lệ: {variant}")
-
-
-def process(path, cfg: Config, variant: str = "baseline") -> List[Result]:
-    check2, check1, check3 = _rules(variant, cfg)
+def process(path, cfg: Config) -> List[Result]:
+    r1 = rule1.Rule1(cfg)   # tạo mới mỗi lần chạy vì R1 có trạng thái (CMS)
     results: List[Result] = []
     for ev in read_pcap(path):
-        v2 = check2(ev)
+        v2 = rule2.check(ev)
         if v2 is not None and v2.action == Action.DROP:
             results.append((ev, v2, None))
             continue
-        # Rℓ1 luôn chạy để CMS đếm cả gói đã bị Rℓ2 gắn cờ
-        hits = [v for v in (v2, check1(ev), check3(ev)) if v is not None]
+        # R1 luôn chạy để CMS đếm cả gói đã bị R2 gắn cờ
+        hits = [v for v in (v2, r1.check(ev), rule3.check(ev)) if v is not None]
         if not hits:
             results.append((ev, Verdict(Action.FORWARD, None, ""), ev.raw))
             continue
@@ -78,13 +67,12 @@ def main(argv=None) -> int:
     ap.add_argument("--config", required=True)
     ap.add_argument("--labels")
     ap.add_argument("--out", default="results")
-    ap.add_argument("--variant", choices=VARIANTS, default="baseline")
     args = ap.parse_args(argv)
 
     cfg = load_config(args.config)
-    name = Path(args.pcap).stem + ("" if args.variant == "baseline" else f"_{args.variant}")
+    name = Path(args.pcap).stem
     t0 = time.perf_counter()
-    results = process(args.pcap, cfg, args.variant)
+    results = process(args.pcap, cfg)
     elapsed = time.perf_counter() - t0
 
     out_dir = Path(args.out)

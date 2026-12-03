@@ -1,4 +1,4 @@
-"""Rℓ2 baseline: mảnh đầu → TRUNCATE, mảnh sau → DROP."""
+"""R2: mảnh đầu → TRUNCATE, mảnh sau → DROP."""
 from typing import Optional
 
 from pops.types import Action, DnsEvent, Verdict
