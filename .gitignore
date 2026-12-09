@@ -218,3 +218,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Ket qua chay, sinh lai bang pipeline va tools
+results/
