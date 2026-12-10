@@ -1,4 +1,4 @@
-"""In nội dung gói trước và sau POPS: python tools/show_pkt.py k2 5 6"""
+"""In nội dung gói trước và sau POPS: python tools/show_pkt.py k1 5 6"""
 import argparse
 import csv
 import socket
