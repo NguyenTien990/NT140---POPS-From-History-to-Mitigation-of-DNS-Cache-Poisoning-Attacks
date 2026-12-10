@@ -1,8 +1,0 @@
-# Đưa UDP chiều authoritative -> resolver vào NFQUEUE, trước bước ghép mảnh của conntrack (-400).
-# Không dùng "bypass": tiến trình POPS không chạy thì gói bị hủy.
-table ip pops {
-    chain prerouting {
-        type filter hook prerouting priority -450; policy accept;
-        ip saddr 172.30.2.0/24 ip daddr 172.30.1.0/24 meta l4proto udp queue num 0
-    }
-}

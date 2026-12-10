@@ -1,8 +1,12 @@
 # Tái lập POPS: phát hiện và chặn tấn công đầu độc cache DNS
 
-Đồ án môn NT140. Repo cài đặt lại hệ thống POPS trong bài báo *POPS: From History to Mitigation of DNS Cache Poisoning Attacks* (Afek, Berger, Bremler-Barr, USENIX Security 2025), rồi chạy thử trên các file PCAP tự sinh để kiểm tra từng luật, và chạy trực tiếp giữa hai máy chủ BIND trong Docker (demo ở mục 10).
+Đồ án môn NT140. Repo cài đặt lại hệ thống POPS trong bài báo *POPS: From History to Mitigation of DNS Cache Poisoning Attacks* (Afek, Berger, Bremler-Barr, USENIX Security 2025), rồi chạy thử trên các file PCAP tự sinh để kiểm tra từng luật.
 
-> **Nhánh này là bản đầy đủ** dùng cho nhóm chạy demo: có lab Docker (`lab/`, `Dockerfile`, `src/pops/live.py`) và các script phụ (`tools/`). Nhánh `main` là bản gọn chỉ gồm mã POPS, dữ liệu và test.
+> **Demo Docker ở nhánh khác.** Nhánh `main` này là bản gọn: mã POPS, dữ liệu và test. Lab chạy trực tiếp (5 container: client, resolver BIND, POPS, hai authoritative BIND) cùng các script phụ nằm ở nhánh [`feature/pops-baseline`](https://github.com/NguyenTien990/NT140---POPS-From-History-to-Mitigation-of-DNS-Cache-Poisoning-Attacks/tree/feature/pops-baseline), hướng dẫn ở mục 10 README của nhánh đó:
+>
+> ```powershell
+> git clone -b feature/pops-baseline https://github.com/NguyenTien990/NT140---POPS-From-History-to-Mitigation-of-DNS-Cache-Poisoning-Attacks.git
+> ```
 
 Nhãn trích dẫn trong file này: `[PAPER, §x]` lấy từ bài báo, `[NHÓM ĐO]` là số nhóm tự đo, `[GIẢ ĐỊNH]` là quyết định của nhóm khi bài báo không nói rõ.
 
@@ -51,9 +55,9 @@ Máy chủ có thẩm quyền ──► POPS ──► Resolver
 
 ## 3. Repo này làm gì và không làm gì
 
-- **Offline:** đọc file PCAP, quyết định cho từng gói, ghi ra PCAP đầu ra. Không gửi gói nào ra mạng. Dữ liệu là PCAP **tự sinh** bằng script (IP dành cho tài liệu, tên `example.com`), không phải lưu lượng thật.
-- **Trực tiếp** (mục 10): POPS đứng giữa resolver và authoritative BIND trong mạng Docker nội bộ, chỉ với truy vấn DNS bình thường. Kiểm được resolver BIND hỏi lại qua TCP khi nhận gói cắt.
+- Đọc file PCAP, quyết định cho từng gói, ghi ra PCAP đầu ra. Không gửi gói nào ra mạng. Dữ liệu là PCAP **tự sinh** bằng Scapy với seed cố định (IP dành cho tài liệu, tên `example.com`), không phải lưu lượng thật.
 - **Không** tạo hay gửi gói giả ra mạng: các tấn công chỉ được kiểm trên PCAP, nên không đo được tỉ lệ chặn tấn công thật.
+- Bản chạy trực tiếp với resolver BIND nằm ở nhánh `feature/pops-baseline` (xem đầu file).
 
 ## 4. Cấu trúc repo
 
@@ -68,17 +72,9 @@ src/pops/
   mitigation.py    dựng gói cắt TC = 1
   pipeline.py      ghép các luật, chạy trên một file PCAP, ghi kết quả
   metrics.py       tính chỉ số từ nhãn (chỉ dùng khi đánh giá)
-  live.py          nhận gói từ NFQUEUE, quyết định bằng cùng hàm với pipeline, ghi log
-lab/               demo trực tiếp (mục 10): compose, luật nftables, cấu hình BIND, script demo
-tools/
-  gen_pcap.py      sinh PCAP K1–K5 và nhãn vào data/
-  show_pkt.py      in nội dung một gói trước và sau khi qua POPS
-  check_results.py chạy K1–K5, so với bảng mục 7 và kiểm cấu trúc gói TC
 tests/             test pytest cho từng module
 data/              k1.pcap … k5.pcap và labels_k*.csv (pkt_id, label, scenario)
 config.yaml        tau = 5, window = 1.0, cms_d = 5, cms_w = 200, seed = 42
-Dockerfile         ảnh chạy offline (tầng app) và ảnh cho lab (tầng lab)
-docker-compose.yml hai service: test (pytest) và offline (K1–K5)
 results/           kết quả chạy, không lưu trong repo
 ```
 
@@ -119,31 +115,15 @@ Thêm `--out <thư mục>` để ghi chỗ khác.
 foreach ($k in 1..5) { python -m pops.pipeline data/k$k.pcap --config config.yaml --labels data/labels_k$k.csv }
 ```
 
-**Kiểm kết quả so với bảng mục 7** (chạy cả K1–K5, kiểm luôn gói cắt; thoát mã 1 nếu sai):
+Các dòng tóm tắt in ra phải khớp bảng ở mục 7.
+
+**Chạy trên PCAP của bạn:** bỏ `--labels` nếu không có nhãn, POPS vẫn ghi quyết định và PCAP đầu ra (không có chỉ số).
 
 ```powershell
-python tools/check_results.py
+python -m pops.pipeline duong-dan/file.pcap --config config.yaml
 ```
 
-**Chạy bằng Docker** (cần Docker Desktop đang chạy, không cần cài Python):
-
-```powershell
-docker compose build            # tải ảnh Python và thư viện, cần Internet
-docker compose run --rm test    # chạy pytest
-docker compose run --rm offline # chạy K1–K5 và so với bảng mục 7
-$LASTEXITCODE                   # 0 là đạt
-```
-
-Lúc chạy, container không có mạng. `data/` được gắn chỉ đọc, kết quả ghi vào `results/` trên máy. Ảnh chứa bản sao mã nguồn và README, nên sửa xong phải `docker compose build` lại.
-
-**Xem một gói trước và sau POPS** (phải chạy pipeline cho kịch bản đó trước):
-
-```powershell
-python tools/show_pkt.py k1 5 6        # gói 5 lọt qua, gói 6 bị cắt
-python tools/show_pkt.py k3 0 20 21    # gói thường, mảnh đầu bị cắt, mảnh sau bị huỷ
-```
-
-**Sinh lại dữ liệu:** `data/` đã có sẵn. Chạy `python tools/gen_pcap.py` sẽ ghi đè `data/`, nhưng vì seed cố định nên ra file giống hệt.
+Mở `results/<tên>_out.pcap` bằng Wireshark để so gói trước và sau POPS: gói bị cắt có cờ TC = 1 và không còn bản ghi.
 
 ## 6. Dữ liệu thử
 
@@ -188,95 +168,9 @@ Mảnh được cắt 256 byte để response 20 bản ghi A đã thành 3 mản
 - **Thứ tự luật:** R2 → R1 → R3 (xem mục 2).
 - **Bản ghi OPT:** Tái lập R1–R3 của POPS; `[GIẢ ĐỊNH]` R3 bỏ qua OPT khi kiểm bailiwick. OPT là bản ghi giả mang thông tin EDNS, không phải dữ liệu tên miền (RFC 6891, §6.1.1). Tên của OPT là gốc, nên nếu kiểm thì mọi response có EDNS đều bị R3 cắt.
 - **Mảnh đầu quá ngắn** đến mức không dựng được gói cắt thì huỷ.
-- **Khi chạy trực tiếp:** gói UDP không phải từ cổng 53 thì cho qua; gói từ cổng 53 mà không đọc được thì huỷ.
 
 ## 9. Giới hạn
 
 - Dữ liệu tự sinh, quy mô nhỏ. Bài báo thử với 65.535 gói giả và tập dữ liệu thật khoảng 6 triệu gói trả lời [PAPER, §5].
-- Bản offline không có resolver; việc hỏi lại qua TCP chỉ được kiểm trong lab (mục 10), với một resolver là BIND, chỉ IPv4.
-- Trong lab, phân mảnh được tạo bằng cách nâng `edns-udp-size` và `max-udp-size` lên 4096. Với mặc định 1232 của BIND, authoritative tự đặt TC chứ không phân mảnh.
-- Gói cắt của POPS không có bản ghi OPT (Additional bị xoá hết như bài báo). BIND 9.18.49 vẫn hỏi lại qua TCP [NHÓM ĐO]; resolver khác chưa thử.
-- Không đo độ trễ hay thông lượng của bản trực tiếp.
+- Bản này không có resolver nên không kiểm việc hỏi lại qua TCP. Nhóm đã kiểm việc đó trong lab ở nhánh `feature/pops-baseline`, với một resolver BIND 9.18.49, chỉ IPv4 [NHÓM ĐO].
 - Thời gian chạy đo trên một máy (Intel Core i5-7300HQ, Windows 11, Python 3.14), mỗi kịch bản một lần, nên không dùng để so tốc độ.
-
-## 10. Demo trực tiếp trong Docker
-
-POPS đứng giữa một resolver BIND và hai authoritative BIND, trong hai mạng nội bộ không ra Internet. Demo chỉ dùng truy vấn DNS bình thường tới zone nội bộ `lab.test`; không tạo hay gửi gói giả (gói giả xem bằng PCAP ở cảnh 5).
-
-```text
-client (demo)      resolver (BIND)                POPS                  auth (BIND, lab.test)
-172.30.1.10 ────►  172.30.1.53 ──── mạng A ──── .1.2 | .2.2 ──── mạng B ────► 172.30.2.53
-                                                  |                     └──► auth-child (child.lab.test) 172.30.2.54
-                        nftables prerouting -450 → NFQUEUE → R2 → R1 → R3
-```
-
-- POPS chỉ đưa UDP chiều authoritative → resolver vào hàng đợi, ở `prerouting` ưu tiên -450, tức là trước bước ghép mảnh của conntrack (-400), nên thấy từng mảnh. Không dùng `bypass`: tiến trình POPS dừng thì gói bị huỷ. TCP đi thẳng.
-- Quyết định dùng chung hàm `pipeline.decide` với bản offline.
-- Hai mạng dùng driver `macvlan` (vẫn `internal: true`). Với mạng bridge nội bộ, Docker huỷ gói cần chuyển tiếp ngay trên bridge nên gói không tới được POPS [NHÓM ĐO].
-- Chỉ POPS và ba container BIND có quyền `NET_ADMIN` (BIND chỉ để thêm route lúc khởi động; tiến trình `named` không giữ quyền này). Không container nào chạy `privileged` hay mở cổng ra máy.
-
-Phiên bản nhóm chạy [NHÓM ĐO]: Docker Desktop 4.99.0 (Engine 29.9.3, kernel WSL2 6.18.33.2), Docker Compose 5.7.0, BIND 9.18.49 (Debian 12), Python 3.14.7, NetfilterQueue 1.1.0.
-
-### Chạy
-
-Cần Docker Desktop đang chạy. Các lệnh chạy bằng PowerShell ở thư mục gốc của repo.
-
-```powershell
-docker compose -f lab/compose.yml up -d --build --wait   # dựng lab (lần đầu cần Internet)
-docker compose --progress quiet -f lab/compose.yml run --rm demo   # cảnh 1–4; $LASTEXITCODE = 0 là đạt
-docker compose -f lab/compose.yml down -v                # dọn lab
-```
-
-Cảnh 5, xem gói giả bị ba luật xử lý trong PCAP (K1–K5, mục 6):
-
-```powershell
-docker compose build
-docker compose run --rm offline
-docker compose run --rm offline python tools/show_pkt.py k1 5 6       # R1: gói giả thứ 5 lọt, thứ 6 bị cắt
-docker compose run --rm offline python tools/show_pkt.py k2 11 13     # R1: gói hợp lệ thứ 6 cho tên phổ biến bị cắt nhầm
-docker compose run --rm offline python tools/show_pkt.py k3 0 20 21   # R2: gói thường qua, mảnh đầu bị cắt, mảnh sau bị huỷ
-docker compose run --rm offline python tools/show_pkt.py k4 0 1 2     # R2: mảnh giả cùng IPID bị huỷ, mảnh thật bị cắt/huỷ
-docker compose run --rm offline python tools/show_pkt.py k5 30 40 50  # R3: bank.com bị cắt, glue bị cắt nhầm, evilexample.com lọt
-```
-
-### Kịch bản
-
-| Cảnh | Client hỏi | POPS làm gì | Điều cần thấy |
-|---|---|---|---|
-| 1 | `www.lab.test A` | cho qua | 1 truy vấn UDP, client nhận 203.0.113.10 |
-| 2 | `big.lab.test TXT` (đáp án khoảng 2 KB) | R2: mảnh đầu thành gói TC = 1, mảnh sau bị huỷ | resolver hỏi lại qua TCP, client nhận đủ |
-| 3 | `r1.lab.test A` sáu lần trong 1 giây (TTL 0) | R1 cắt lần thứ 6 | R1 đếm 1 đến 6; 6 truy vấn UDP và 1 TCP |
-| 4 | `www.child.lab.test A` | R3 cắt gói ủy quyền có glue | chặn nhầm đã biết của Algorithm 4; client vẫn nhận đúng |
-
-Demo cho thấy cơ chế hoạt động, không đo tỉ lệ chặn tấn công.
-
-### Đọc log
-
-- `docker compose -f lab/compose.yml logs pops`: mỗi gói một dòng gồm số thứ tự, nguồn → đích, IPID, MF, offset, qname, quyết định và lý do.
-- `results/lab/pops.jsonl`: mỗi gói một dòng JSON. `in` và `out` là gói vào và ra (không có `out` nghĩa là bị huỷ); `matched` là mọi luật khớp; `r1.count`, `r1.window_ms` là số đếm CMS và thời điểm tính từ đầu cửa sổ; `r3` là `pass` (đã kiểm), `no_data` (không có bản ghi để xét, ví dụ mảnh đầu) hoặc bản ghi vi phạm.
-- `results/lab/auth-queries.log`, `child-queries.log`: truy vấn authoritative nhận được. Cờ có chữ `T` là qua TCP (ví dụ `-E(0)TDCV`).
-- `results/lab/auth-out.pcap`, `pops-in.pcap`, `resolver-in.pcap`: gói authoritative gửi đi, gói tới card mạng POPS, gói resolver nhận. Mở bằng Wireshark.
-
-### Thí nghiệm: chính gói TC = 1 khiến resolver hỏi qua TCP
-
-```powershell
-.\lab\thi-nghiem-3a.ps1
-```
-
-Nếu PowerShell không cho chạy script, chạy `Set-ExecutionPolicy -Scope Process RemoteSigned` trong cửa sổ đó rồi chạy lại. Script chỉ bật R2, hỏi `big.lab.test`, và tạo lại toàn bộ container cho mỗi nhánh [NHÓM ĐO]:
-
-| Nhánh | Resolver nhận | Truy vấn tới authoritative | Client |
-|---|---|---|---|
-| cho qua nguyên gói | cả hai mảnh | 1 UDP, 0 TCP | đúng đáp án |
-| POPS | một gói TC = 1 | 1 UDP, 1 TCP (sau 16–56 ms, ba lần chạy) | đúng đáp án |
-| bỏ gói im lặng | không gì | 6 UDP thử lại, 0 TCP | SERVFAIL sau 10 giây |
-
-Script còn dừng tiến trình POPS rồi hỏi `www.lab.test`: response vẫn đi vào POPS nhưng không tới resolver.
-
-### Khi gặp lỗi
-
-- Lần dựng đầu phải tải ảnh Python và khoảng 70 MB gói Debian; trên mạng chậm có thể mất hơn 10 phút [NHÓM ĐO]. Dựng sẵn cả hai ảnh trước buổi demo (`docker compose build` và `docker compose -f lab/compose.yml build`); sau đó sửa mã chỉ dựng lại phần mã, không tải lại gói.
-- `up --wait` báo `unhealthy`: xem `docker compose -f lab/compose.yml logs`. Mỗi container có 120 giây để khởi động.
-- `Pool overlaps`: máy đang có mạng Docker khác dùng 172.30.1.0/24 hoặc 172.30.2.0/24.
-- Demo báo POPS không chạy đủ ba luật: chạy `Remove-Item Env:POPS_MODE, Env:POPS_RULES -ErrorAction SilentlyContinue`, rồi `up -d --wait` lại.
-- Sau khi sửa mã hoặc zone, phải thêm `--build` khi `up`.
