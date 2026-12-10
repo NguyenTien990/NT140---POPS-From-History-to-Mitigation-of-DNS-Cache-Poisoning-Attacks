@@ -1,0 +1,6 @@
+$ORIGIN child.lab.test.
+$TTL 300
+@       IN SOA  ns admin ( 1 3600 600 86400 60 )
+@       IN NS   ns
+ns      IN A    172.30.2.54
+www     IN A    203.0.113.30

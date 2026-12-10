@@ -51,7 +51,7 @@ def _first_fragment(raw: bytes):
     return qname, txid, dport
 
 
-def _event(pkt_id: int, pkt) -> Optional[DnsEvent]:
+def event_from_packet(pkt_id: int, pkt) -> Optional[DnsEvent]:
     """None nếu không phải response DNS/UDP IPv4 từ cổng 53, hoặc gói hỏng."""
     if not pkt.haslayer(IP):
         return None
@@ -82,5 +82,5 @@ def _event(pkt_id: int, pkt) -> Optional[DnsEvent]:
 
 def read_pcap(path) -> List[DnsEvent]:
     """Gói bị bỏ qua không có event, nhưng vẫn chiếm một pkt_id."""
-    events = (_event(i, pkt) for i, pkt in enumerate(rdpcap(str(path))))
+    events = (event_from_packet(i, pkt) for i, pkt in enumerate(rdpcap(str(path))))
     return [ev for ev in events if ev is not None]

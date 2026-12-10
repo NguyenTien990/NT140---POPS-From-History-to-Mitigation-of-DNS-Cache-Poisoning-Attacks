@@ -1,0 +1,2 @@
+# Các file được đọc bên trong container Linux phải giữ xuống dòng LF
+lab/** text eol=lf

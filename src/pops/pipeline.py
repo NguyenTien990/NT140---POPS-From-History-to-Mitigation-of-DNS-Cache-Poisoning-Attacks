@@ -5,7 +5,7 @@ import csv
 import sys
 import time
 from pathlib import Path
-from typing import List
+from typing import List, Optional, Tuple
 
 import yaml
 from scapy.layers.inet import IP
@@ -13,27 +13,38 @@ from scapy.utils import wrpcap
 
 from pops import metrics, mitigation, rule1, rule2, rule3
 from pops.parser import read_pcap
-from pops.types import Action, Config, Result, Verdict
+from pops.types import Action, Config, DnsEvent, Result, Verdict
+
+
+RULES = ("R1", "R2", "R3")
+
+
+def decide(ev: DnsEvent, r1: rule1.Rule1,
+           rules=RULES) -> Tuple[Verdict, Optional[bytes], List[Verdict]]:
+    """Quyết định cho một gói, dùng chung cho offline và chạy trực tiếp.
+    Trả (verdict, gói đi tiếp hoặc None, các luật đã khớp)."""
+    verdict_r2 = rule2.check(ev) if "R2" in rules else None
+    if verdict_r2 is not None and verdict_r2.action == Action.DROP:
+        return verdict_r2, None, [verdict_r2]
+    # R1 luôn chạy để CMS đếm cả gói đã bị R2 gắn cờ
+    verdict_r1 = r1.check(ev) if "R1" in rules else None
+    verdict_r3 = rule3.check(ev) if "R3" in rules else None
+    hits = [v for v in (verdict_r2, verdict_r1, verdict_r3) if v is not None]
+    if not hits:
+        return Verdict(Action.FORWARD, None, ""), ev.raw, hits
+    rule, reason = hits[0].rule, "; ".join(v.reason for v in hits)
+    try:
+        return Verdict(Action.TRUNCATE, rule, reason), mitigation.truncate(ev.raw), hits
+    except ValueError as exc:   # [GIẢ ĐỊNH] không dựng được gói cắt thì hủy
+        return Verdict(Action.DROP, rule, f"{reason}; truncate lỗi: {exc}"), None, hits
 
 
 def process(path, cfg: Config) -> List[Result]:
     r1 = rule1.Rule1(cfg)   # tạo mới mỗi lần chạy vì R1 có trạng thái (CMS)
     results: List[Result] = []
     for ev in read_pcap(path):
-        v2 = rule2.check(ev)
-        if v2 is not None and v2.action == Action.DROP:
-            results.append((ev, v2, None))
-            continue
-        # R1 luôn chạy để CMS đếm cả gói đã bị R2 gắn cờ
-        hits = [v for v in (v2, r1.check(ev), rule3.check(ev)) if v is not None]
-        if not hits:
-            results.append((ev, Verdict(Action.FORWARD, None, ""), ev.raw))
-            continue
-        rule, reason = hits[0].rule, "; ".join(v.reason for v in hits)
-        try:
-            results.append((ev, Verdict(Action.TRUNCATE, rule, reason), mitigation.truncate(ev.raw)))
-        except ValueError as exc:   # [GIẢ ĐỊNH] không dựng được gói cắt thì hủy
-            results.append((ev, Verdict(Action.DROP, rule, f"{reason}; truncate lỗi: {exc}"), None))
+        verdict, out, _ = decide(ev, r1)
+        results.append((ev, verdict, out))
     return results
 
 
