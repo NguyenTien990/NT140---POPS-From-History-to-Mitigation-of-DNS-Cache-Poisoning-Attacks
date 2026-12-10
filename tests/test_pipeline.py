@@ -1,11 +1,12 @@
 import csv
 
-from scapy.layers.dns import DNS, DNSQR, DNSRR
+from scapy.layers.dns import DNS, DNSQR, DNSRR, DNSRROPT
 from scapy.layers.inet import IP, UDP, fragment
 from scapy.utils import rdpcap, wrpcap
 
 from pops import metrics as metrics_mod
 from pops import mitigation, pipeline
+from pops.parser import read_pcap
 from pops.types import Action, Config
 
 SRV, CLI = "192.0.2.53", "198.51.100.10"
@@ -135,3 +136,28 @@ def test_attack_forwarded_counts_forwarded_attacks_after_detection(tmp_path):
     m = metrics_mod.compute(results, labels, 1.0)
     assert m["leaked_before_first_detection"] == 0
     assert m["attack_forwarded"] == 1
+
+
+def _edns(qname, extra_ar=()):
+    """Response có OPT (EDNS) đứng trước các bản ghi Additional khác."""
+    return (IP(src=SRV, dst=CLI) / UDP(sport=53, dport=33333) /
+            DNS(id=0x5555, qr=1, aa=1, qd=[DNSQR(qname=qname, qtype="A")],
+                an=[DNSRR(rrname=qname, type="A", rdata="192.0.2.9")],
+                ar=[DNSRROPT(rclass=1232), *extra_ar]))
+
+
+def test_clean_response_with_opt_is_forwarded(tmp_path):
+    pcap = tmp_path / "opt.pcap"
+    _write(pcap, [_edns("www.example.com")])
+    assert [r.rtype for r in read_pcap(pcap)[0].records] == ["A", "OPT"]
+    assert pipeline.process(pcap, Config())[0][1].action == Action.FORWARD
+
+
+def test_opt_does_not_hide_out_of_bailiwick_record(tmp_path):
+    pcap = tmp_path / "opt_bad.pcap"
+    _write(pcap, [_edns("www.example.com", [DNSRR(rrname="bank.com", type="A", rdata="203.0.113.66")])])
+    _, v, out = pipeline.process(pcap, Config())[0]
+    assert v.action == Action.TRUNCATE and v.rule == "R3"
+    assert v.reason == "additional bank.com out of bailiwick"
+    dns = DNS(bytes(IP(out)[UDP].payload))
+    assert dns.tc == 1 and dns.ancount == dns.nscount == dns.arcount == 0
