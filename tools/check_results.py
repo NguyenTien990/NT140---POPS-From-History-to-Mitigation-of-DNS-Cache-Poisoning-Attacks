@@ -1,4 +1,4 @@
-"""Chạy K1–K5, so với bảng ở README mục 7 và kiểm cấu trúc gói TC; sai thì thoát mã 1."""
+"""Chạy K1–K5, so với bảng ở README mục 4 và kiểm cấu trúc gói TC; sai thì thoát mã 1."""
 import csv
 import sys
 from pathlib import Path
@@ -14,17 +14,17 @@ from pops import pipeline  # noqa: E402
 from pops.parser import norm  # noqa: E402
 
 SCENARIOS = [f"k{i}" for i in range(1, 6)]
-# Thứ tự cột của bảng README mục 7, đặt theo tên khóa trong <k>_metrics.csv
+# Thứ tự cột của bảng README mục 4, đặt theo tên khóa trong <k>_metrics.csv
 COLUMNS = ["packets", "forward", "truncate", "drop", "fp_rate", "detection_rate",
-           "leaked_before_first_detection", "attack_forwarded"]
+           "attack_forwarded"]
 
 
 def expected_from_readme(readme: Path) -> dict:
-    """Trả {"k1": {cột: giá trị}} từ bảng mục 7; dấu "–" là NA."""
+    """Trả {"k1": {cột: giá trị}} từ bảng mục 4; dấu "–" là NA."""
     rows, in_section = {}, False
     for line in readme.read_text(encoding="utf-8").splitlines():
         if line.startswith("## "):
-            in_section = line.startswith("## 7.")
+            in_section = line.startswith("## 4.")
         elif in_section and line.startswith("| K"):
             name, *cells = [c.strip() for c in line.strip("|").split("|")]
             if len(cells) != len(COLUMNS):
@@ -74,7 +74,7 @@ def main() -> int:
     data, out = ROOT / "data", ROOT / "results"
     expected = expected_from_readme(ROOT / "README.md")
     if sorted(expected) != sorted(SCENARIOS):
-        print("LOI: khong doc du 5 dong K1-K5 trong README muc 7")
+        print("LOI: khong doc du 5 dong K1-K5 trong README muc 4")
         return 1
 
     failures, total_tc = 0, 0
